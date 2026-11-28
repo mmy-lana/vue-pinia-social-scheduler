@@ -131,11 +131,7 @@ function onTouchEnd(event: TouchEvent): void {
         class="fixed inset-0 z-[70] flex flex-col bg-ink/92"
         data-testid="media-lightbox"
       >
-        <div
-          class="absolute inset-0"
-          data-testid="media-lightbox-backdrop"
-          @click="close"
-        />
+        <div class="absolute inset-0" data-testid="media-lightbox-backdrop" @click="close" />
 
         <div class="relative flex min-h-0 flex-1 flex-col">
           <div

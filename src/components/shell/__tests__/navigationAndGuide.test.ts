@@ -11,6 +11,9 @@ import { PLATFORM_IDS, PLATFORMS } from '@/lib/platforms'
 
 vi.mock('vue-router', () => ({
   useRoute: () => ({ name: 'dashboard' }),
+  // MoreSheet.vue calls useRouter() during setup and awaits router.push() on
+  // navigation, so the mock provides an inert push to keep mounting off history.
+  useRouter: () => ({ push: () => Promise.resolve() }),
   // Attributes are forwarded so data-testid, class and aria-current land on the
   // anchor exactly as they would against the real router.
   RouterLink: (
@@ -97,10 +100,10 @@ describe('SidebarNav', () => {
   it('marks the current destination with aria-current', () => {
     const nav = mountNav()
 
-    expect(nav.get('[data-testid="sidebar-nav-dashboard"]').attributes('aria-current')).toBe(
-      'page',
-    )
-    expect(nav.get('[data-testid="sidebar-nav-calendar"]').attributes('aria-current')).toBeUndefined()
+    expect(nav.get('[data-testid="sidebar-nav-dashboard"]').attributes('aria-current')).toBe('page')
+    expect(
+      nav.get('[data-testid="sidebar-nav-calendar"]').attributes('aria-current'),
+    ).toBeUndefined()
   })
 })
 
@@ -133,7 +136,15 @@ describe('AppGuideModal', () => {
     const { scope, wrapper } = mountGuide()
     const start = scope.querySelector('[data-testid="app-guide-panel-start"]')?.textContent ?? ''
 
-    for (const name of ['Timeline', 'Composer', 'Queue', 'Calendar', 'Library', 'Channels', 'Settings']) {
+    for (const name of [
+      'Timeline',
+      'Composer',
+      'Queue',
+      'Calendar',
+      'Library',
+      'Channels',
+      'Settings',
+    ]) {
       expect(start).toContain(name)
     }
     wrapper.unmount()
@@ -141,7 +152,8 @@ describe('AppGuideModal', () => {
 
   it('states the local-first guarantees without overclaiming', () => {
     const { scope, wrapper } = mountGuide()
-    const privacy = scope.querySelector('[data-testid="app-guide-panel-privacy"]')?.textContent ?? ''
+    const privacy =
+      scope.querySelector('[data-testid="app-guide-panel-privacy"]')?.textContent ?? ''
 
     expect(privacy).toContain('localStorage')
     expect(privacy).toContain('never leaves the device')

@@ -27,13 +27,7 @@ const nonEmptyId = z.string().min(1)
 
 export const PlatformIdSchema = z.enum(PLATFORM_IDS)
 
-export const PostStatusSchema = z.enum([
-  'draft',
-  'scheduled',
-  'publishing',
-  'published',
-  'failed',
-])
+export const PostStatusSchema = z.enum(['draft', 'scheduled', 'publishing', 'published', 'failed'])
 
 export const WeekdaySchema = z.union([
   z.literal(0),
@@ -104,7 +98,12 @@ export const QueueSlotSchema = z
   .check((ctx) => {
     const value = ctx.value
     if (!isValidTimeString(value.time)) {
-      ctx.issues.push({ code: 'custom', message: 'Time must be HH:mm', input: value, path: ['time'] })
+      ctx.issues.push({
+        code: 'custom',
+        message: 'Time must be HH:mm',
+        input: value,
+        path: ['time'],
+      })
     }
   })
 
@@ -188,10 +187,7 @@ export const PostSchema = z
 
 export const AppSettingsSchema = z
   .object({
-    timezone: z
-      .string()
-      .min(1)
-      .refine(isValidTimeZone, { message: 'Unknown IANA timezone' }),
+    timezone: z.string().min(1).refine(isValidTimeZone, { message: 'Unknown IANA timezone' }),
     timeFormat: z.enum(['12h', '24h']),
     weekStartsOn: z.union([z.literal(0), z.literal(1)]),
     theme: z.enum(['system', 'light', 'dark']),
@@ -199,7 +195,9 @@ export const AppSettingsSchema = z
     calendarView: z.enum(['month', 'week', 'agenda']),
   })
   .refine(
-    (value) => (value.weekStartsOn === 0 || value.weekStartsOn === 1) && Number.isInteger(value.weekStartsOn),
+    (value) =>
+      (value.weekStartsOn === 0 || value.weekStartsOn === 1) &&
+      Number.isInteger(value.weekStartsOn),
     { message: 'weekStartsOn must be 0 or 1', path: ['weekStartsOn'] },
   )
 

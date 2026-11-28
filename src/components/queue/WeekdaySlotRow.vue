@@ -51,7 +51,9 @@ function onKeydown(event: KeyboardEvent): void {
     data-testid="weekday-slot-row"
     :data-weekday="weekday"
   >
-    <div class="flex shrink-0 items-center justify-between gap-2 sm:w-32 sm:flex-col sm:items-start sm:justify-center">
+    <div
+      class="flex shrink-0 items-center justify-between gap-2 sm:w-32 sm:flex-col sm:items-start sm:justify-center"
+    >
       <p class="text-sm font-semibold text-ink" data-testid="weekday-slot-label">
         <span class="sm:hidden">{{ WEEKDAY_LABELS[weekday] }}</span>
         <span class="hidden sm:inline">{{ WEEKDAY_SHORT[weekday] }}</span>
@@ -83,9 +85,7 @@ function onKeydown(event: KeyboardEvent): void {
         </li>
       </ul>
 
-      <p v-else class="text-sm text-ink-muted" data-testid="weekday-slot-empty">
-        No posting times
-      </p>
+      <p v-else class="text-sm text-ink-muted" data-testid="weekday-slot-empty">No posting times</p>
     </div>
 
     <div class="flex shrink-0 items-center gap-2">

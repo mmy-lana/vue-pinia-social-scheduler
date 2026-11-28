@@ -22,7 +22,12 @@ const NOW = new Date('2026-10-07T01:00:00.000Z')
 
 function weeklySlots(accountId: string, weekday: number, times: string[]): QueueSlot[] {
   return times.map((time, index) =>
-    makeSlot({ id: `${accountId}-${weekday}-${index}`, accountId, weekday: weekday as QueueSlot['weekday'], time }),
+    makeSlot({
+      id: `${accountId}-${weekday}-${index}`,
+      accountId,
+      weekday: weekday as QueueSlot['weekday'],
+      time,
+    }),
   )
 }
 
@@ -56,7 +61,12 @@ describe('computeNextSlot', () => {
   it('skips a minute already taken by a scheduled post', () => {
     const slots = weeklySlots('acc-1', 3, ['09:00', '10:00'])
     const posts: Post[] = [
-      makePost({ id: 'p1', accountId: 'acc-1', status: 'scheduled', scheduledAt: '2026-10-07T02:00:00.000Z' }),
+      makePost({
+        id: 'p1',
+        accountId: 'acc-1',
+        status: 'scheduled',
+        scheduledAt: '2026-10-07T02:00:00.000Z',
+      }),
     ]
     expect(computeNextSlot('acc-1', slots, posts, NOW, JAKARTA)).toBe('2026-10-07T03:00:00.000Z')
   })
@@ -64,7 +74,12 @@ describe('computeNextSlot', () => {
   it('ignores published and failed posts when looking for free minutes', () => {
     const slots = weeklySlots('acc-1', 3, ['09:00'])
     const posts: Post[] = [
-      makePost({ id: 'p1', accountId: 'acc-1', status: 'published', scheduledAt: '2026-10-07T02:00:00.000Z' }),
+      makePost({
+        id: 'p1',
+        accountId: 'acc-1',
+        status: 'published',
+        scheduledAt: '2026-10-07T02:00:00.000Z',
+      }),
     ]
     expect(computeNextSlot('acc-1', slots, posts, NOW, JAKARTA)).toBe('2026-10-07T02:00:00.000Z')
   })
@@ -97,12 +112,14 @@ describe('computeNextSlot', () => {
   })
 
   it('keeps channels independent', () => {
-    const slots = [
-      ...weeklySlots('acc-1', 3, ['09:00']),
-      ...weeklySlots('acc-2', 3, ['11:00']),
-    ]
+    const slots = [...weeklySlots('acc-1', 3, ['09:00']), ...weeklySlots('acc-2', 3, ['11:00'])]
     const posts = [
-      makePost({ id: 'p1', accountId: 'acc-1', status: 'scheduled', scheduledAt: '2026-10-07T02:00:00.000Z' }),
+      makePost({
+        id: 'p1',
+        accountId: 'acc-1',
+        status: 'scheduled',
+        scheduledAt: '2026-10-07T02:00:00.000Z',
+      }),
     ]
     expect(computeNextSlot('acc-2', slots, posts, NOW, JAKARTA)).toBe('2026-10-07T04:00:00.000Z')
   })
@@ -119,7 +136,10 @@ describe('slot helpers', () => {
   })
 
   it('detects duplicates and counts per account', () => {
-    const slots = [makeSlot({ id: 'a', accountId: 'acc-1' }), makeSlot({ id: 'b', accountId: 'acc-2' })]
+    const slots = [
+      makeSlot({ id: 'a', accountId: 'acc-1' }),
+      makeSlot({ id: 'b', accountId: 'acc-2' }),
+    ]
     expect(hasSlotFor(slots, 'acc-1', 1, '09:00')).toBe(true)
     expect(hasSlotFor(slots, 'acc-1', 1, '10:00')).toBe(false)
     expect(countSlotsFor(slots, 'acc-1')).toBe(1)
@@ -131,7 +151,9 @@ describe('slot helpers', () => {
 
   it('offers a Mon–Fri 09:00/17:00 default pattern within the cap', () => {
     expect(DEFAULT_SLOT_PATTERN).toHaveLength(10)
-    expect(DEFAULT_SLOT_PATTERN.every((entry) => entry.weekday >= 1 && entry.weekday <= 5)).toBe(true)
+    expect(DEFAULT_SLOT_PATTERN.every((entry) => entry.weekday >= 1 && entry.weekday <= 5)).toBe(
+      true,
+    )
     expect(DEFAULT_SLOT_PATTERN.length).toBeLessThanOrEqual(MAX_QUEUE_SLOTS_PER_ACCOUNT)
   })
 })
@@ -139,10 +161,30 @@ describe('slot helpers', () => {
 describe('queue views', () => {
   it('lists the next queued posts for one account', () => {
     const posts: Post[] = [
-      makePost({ id: 'a', accountId: 'acc-1', source: 'queue', scheduledAt: '2026-10-09T02:00:00.000Z' }),
-      makePost({ id: 'b', accountId: 'acc-1', source: 'queue', scheduledAt: '2026-10-08T02:00:00.000Z' }),
-      makePost({ id: 'c', accountId: 'acc-1', source: 'manual', scheduledAt: '2026-10-07T02:00:00.000Z' }),
-      makePost({ id: 'd', accountId: 'acc-2', source: 'queue', scheduledAt: '2026-10-08T02:00:00.000Z' }),
+      makePost({
+        id: 'a',
+        accountId: 'acc-1',
+        source: 'queue',
+        scheduledAt: '2026-10-09T02:00:00.000Z',
+      }),
+      makePost({
+        id: 'b',
+        accountId: 'acc-1',
+        source: 'queue',
+        scheduledAt: '2026-10-08T02:00:00.000Z',
+      }),
+      makePost({
+        id: 'c',
+        accountId: 'acc-1',
+        source: 'manual',
+        scheduledAt: '2026-10-07T02:00:00.000Z',
+      }),
+      makePost({
+        id: 'd',
+        accountId: 'acc-2',
+        source: 'queue',
+        scheduledAt: '2026-10-08T02:00:00.000Z',
+      }),
     ]
     expect(upcomingQueuePosts(posts, 'acc-1').map((post) => post.id)).toEqual(['b', 'a'])
     expect(upcomingQueuePosts(posts, 'acc-1', 1).map((post) => post.id)).toEqual(['b'])

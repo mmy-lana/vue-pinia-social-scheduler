@@ -106,7 +106,9 @@ export const usePostsStore = defineStore('posts', () => {
 
   const counts = computed<PostCounts>(() => {
     const now = new Date()
-    const weekStart = new Date(`${startOfWeekKey(dayKeyOf(now, settings.tz), settings.weekStartsOn)}T00:00:00.000Z`)
+    const weekStart = new Date(
+      `${startOfWeekKey(dayKeyOf(now, settings.tz), settings.weekStartsOn)}T00:00:00.000Z`,
+    )
     const weekEnd = new Date(weekStart.getTime() + 7 * 86_400_000)
     return {
       scheduled: scheduled.value.length,
@@ -167,10 +169,9 @@ export const usePostsStore = defineStore('posts', () => {
     // error: the rest of the selection still goes into the queue and the UI is
     // told which channel was left out.
     const skipped: SocialAccount[] =
-      form.mode === 'queue'
-        ? allSelected.filter((account) => !slots.hasSlotsFor(account.id))
-        : []
-    const selected = skipped.length > 0 ? allSelected.filter((a) => !skipped.includes(a)) : allSelected
+      form.mode === 'queue' ? allSelected.filter((account) => !slots.hasSlotsFor(account.id)) : []
+    const selected =
+      skipped.length > 0 ? allSelected.filter((a) => !skipped.includes(a)) : allSelected
 
     const errors: FieldErrors = validateComposer({
       content: form.content,
@@ -265,7 +266,11 @@ export const usePostsStore = defineStore('posts', () => {
     posts.value = [...posts.value, ...created]
 
     if (form.mode === 'draft') {
-      activity.log('created', `Draft saved for ${describeTargets(selected)}`, created[0]?.id ?? null)
+      activity.log(
+        'created',
+        `Draft saved for ${describeTargets(selected)}`,
+        created[0]?.id ?? null,
+      )
     } else if (form.mode === 'queue') {
       activity.log(
         'scheduled',
@@ -273,7 +278,11 @@ export const usePostsStore = defineStore('posts', () => {
         created[0]?.id ?? null,
       )
     } else {
-      activity.log('scheduled', `Scheduled for ${describeTargets(selected)}`, created[0]?.id ?? null)
+      activity.log(
+        'scheduled',
+        `Scheduled for ${describeTargets(selected)}`,
+        created[0]?.id ?? null,
+      )
     }
 
     for (const account of skipped) {
@@ -316,7 +325,11 @@ export const usePostsStore = defineStore('posts', () => {
     if (patch.mediaIds !== undefined && patch.mediaIds.some((mediaId) => !media.exists(mediaId))) {
       return { ok: false, error: 'One of the selected media files is no longer available.' }
     }
-    if (patch.status !== undefined && patch.status !== post.status && !canTransition(post.status, patch.status)) {
+    if (
+      patch.status !== undefined &&
+      patch.status !== post.status &&
+      !canTransition(post.status, patch.status)
+    ) {
       return { ok: false, error: `A ${post.status} post cannot become ${patch.status}.` }
     }
     if (patch.status === 'draft' && patch.scheduledAt !== undefined && patch.scheduledAt !== null) {
@@ -358,7 +371,12 @@ export const usePostsStore = defineStore('posts', () => {
     if (!canTransition(post.status, 'draft')) {
       return { ok: false, error: 'Only a scheduled post can move back to drafts.' }
     }
-    const next = touch(post, { status: 'draft', scheduledAt: null, failure: null, nextRetryAt: null })
+    const next = touch(post, {
+      status: 'draft',
+      scheduledAt: null,
+      failure: null,
+      nextRetryAt: null,
+    })
     replace(next)
     activity.log('created', 'Moved post to drafts', next.id)
     return { ok: true, value: next }
@@ -480,7 +498,11 @@ export const usePostsStore = defineStore('posts', () => {
     return { ok: true, value: next }
   }
 
-  function markPublished(id: string, publishedAt: ISODateString, metrics: PostMetrics): Result<Post, string> {
+  function markPublished(
+    id: string,
+    publishedAt: ISODateString,
+    metrics: PostMetrics,
+  ): Result<Post, string> {
     const post = get(id)
     if (!post) return { ok: false, error: 'That post no longer exists.' }
     const next = touch(post, {
@@ -492,11 +514,7 @@ export const usePostsStore = defineStore('posts', () => {
     })
     replace(next)
     const account = accounts.get(post.accountId)
-    activity.log(
-      'published',
-      `Published to ${account?.displayName ?? 'a channel'}`,
-      next.id,
-    )
+    activity.log('published', `Published to ${account?.displayName ?? 'a channel'}`, next.id)
     return { ok: true, value: next }
   }
 

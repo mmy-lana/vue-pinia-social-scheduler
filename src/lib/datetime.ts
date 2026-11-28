@@ -330,7 +330,9 @@ export function formatWeekTitle(keys: readonly string[], tz: string): string {
   const last = keys[keys.length - 1] as string
   const firstDate = new TZDate(dateFromKey(first, tz).getTime())
   const lastDate = new TZDate(dateFromKey(last, tz).getTime())
-  const sameMonth = firstDate.getFullYear() === lastDate.getFullYear() && firstDate.getMonth() === lastDate.getMonth()
+  const sameMonth =
+    firstDate.getFullYear() === lastDate.getFullYear() &&
+    firstDate.getMonth() === lastDate.getMonth()
   const firstFormat = sameMonth ? 'MMM d' : 'MMM d'
   const lastFormat = sameMonth ? 'd, yyyy' : 'MMM d, yyyy'
   return `${format(firstDate, firstFormat)} – ${format(lastDate, lastFormat)}`
@@ -342,11 +344,7 @@ export function formatDateTime(iso: ISODateString, tz: string, is24h: boolean): 
   return `${format(zoned, 'EEE, MMM d')} · ${format(zoned, is24h ? 'HH:mm' : 'h:mm a')}`
 }
 
-export function formatDateTimeWithZone(
-  iso: ISODateString,
-  tz: string,
-  is24h: boolean,
-): string {
+export function formatDateTimeWithZone(iso: ISODateString, tz: string, is24h: boolean): string {
   return `${formatDateTime(iso, tz, is24h)} (${tz})`
 }
 

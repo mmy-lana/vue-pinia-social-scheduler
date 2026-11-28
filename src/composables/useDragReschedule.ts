@@ -194,29 +194,29 @@ export function useDragReschedule(options: DragRescheduleOptions): DragReschedul
   }
 
   /**
- * The chip element a press began on.
- *
- * `event.target` is whatever was hit — the button's inner span, a lucide SVG, a
- * status dot. Capturing that directly made the ghost inherit the sub-element's
- * box, collapsing it to a few pixels, and set `touch-action: none` on the span
- * instead of the chip, so the browser kept scrolling mid-drag. Walking up to the
- * chip root keeps the gesture anchored to the thing the user aimed at.
- */
-function resolveSource(event: PointerEvent): CapturableElement | null {
-  const target = event.target
-  // `Element`, not `HTMLElement`: a press can land on the lucide glyph, which
-  // is an SVGElement and would be discarded by an HTMLElement-only guard.
-  if (!(target instanceof Element)) return null
-  return styled(target.closest('[data-testid="calendar-chip"]') ?? target)
-}
+   * The chip element a press began on.
+   *
+   * `event.target` is whatever was hit — the button's inner span, a lucide SVG, a
+   * status dot. Capturing that directly made the ghost inherit the sub-element's
+   * box, collapsing it to a few pixels, and set `touch-action: none` on the span
+   * instead of the chip, so the browser kept scrolling mid-drag. Walking up to the
+   * chip root keeps the gesture anchored to the thing the user aimed at.
+   */
+  function resolveSource(event: PointerEvent): CapturableElement | null {
+    const target = event.target
+    // `Element`, not `HTMLElement`: a press can land on the lucide glyph, which
+    // is an SVGElement and would be discarded by an HTMLElement-only guard.
+    if (!(target instanceof Element)) return null
+    return styled(target.closest('[data-testid="calendar-chip"]') ?? target)
+  }
 
-/** Narrows to the two element kinds that carry an inline `style`. */
-function styled(element: Element | null): CapturableElement | null {
-  if (element instanceof HTMLElement || element instanceof SVGElement) return element
-  return null
-}
+  /** Narrows to the two element kinds that carry an inline `style`. */
+  function styled(element: Element | null): CapturableElement | null {
+    if (element instanceof HTMLElement || element instanceof SVGElement) return element
+    return null
+  }
 
-function start(event: PointerEvent, post: Post): void {
+  function start(event: PointerEvent, post: Post): void {
     if (!enabled.value) return
     if (dragging.value || pending !== null) return
     if (!canDrag(post)) return

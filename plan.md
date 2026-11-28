@@ -26,17 +26,17 @@
 
 A single-user, offline-first social media planner:
 
-| Capability | Behavior |
-|---|---|
-| Channels | Connect (simulated) / disconnect / remove accounts on 5 platforms |
-| Composer | Write once, target many channels, per-platform live preview, media, char limits |
-| Scheduling | Publish now · Schedule at date/time · **Add to Queue** (next free weekly slot) · Save draft |
-| Queue | Weekly posting-time slots per channel (Buffer-style), auto-assign next free slot |
-| Timeline | Card timeline grouped by day, status chips, filters |
-| Calendar | Month / Week / Agenda; drag-to-reschedule (pointer) **and** a non-drag "Reschedule" action |
-| Scheduler engine | Tick loop publishes due posts, catch-up policy, retries, cross-tab safety |
-| Library | Drafts, Published, Failed with bulk-free simple actions |
-| Settings | Timezone, 12/24h, week start, theme, simulate failures, data export/import/reset, demo data |
+| Capability       | Behavior                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| Channels         | Connect (simulated) / disconnect / remove accounts on 5 platforms                           |
+| Composer         | Write once, target many channels, per-platform live preview, media, char limits             |
+| Scheduling       | Publish now · Schedule at date/time · **Add to Queue** (next free weekly slot) · Save draft |
+| Queue            | Weekly posting-time slots per channel (Buffer-style), auto-assign next free slot            |
+| Timeline         | Card timeline grouped by day, status chips, filters                                         |
+| Calendar         | Month / Week / Agenda; drag-to-reschedule (pointer) **and** a non-drag "Reschedule" action  |
+| Scheduler engine | Tick loop publishes due posts, catch-up policy, retries, cross-tab safety                   |
+| Library          | Drafts, Published, Failed with bulk-free simple actions                                     |
+| Settings         | Timezone, 12/24h, week start, theme, simulate failures, data export/import/reset, demo data |
 
 Non-goals: real OAuth, real network publishing, multi-user, push notifications.
 
@@ -48,11 +48,39 @@ Non-goals: real OAuth, real network publishing, multi-user, push notifications.
 import type { PlatformId, PlatformMeta } from '@/types'
 
 export const PLATFORMS: Record<PlatformId, PlatformMeta> = {
-  x:         { id: 'x',         label: 'X',         color: '#0F1419', maxChars: 280,   maxMedia: 4,  requiresMedia: false },
-  linkedin:  { id: 'linkedin',  label: 'LinkedIn',  color: '#0A66C2', maxChars: 3000,  maxMedia: 9,  requiresMedia: false },
-  instagram: { id: 'instagram', label: 'Instagram', color: '#E1306C', maxChars: 2200,  maxMedia: 10, requiresMedia: true  },
-  facebook:  { id: 'facebook',  label: 'Facebook',  color: '#1877F2', maxChars: 63206, maxMedia: 10, requiresMedia: false },
-  threads:   { id: 'threads',   label: 'Threads',   color: '#101010', maxChars: 500,   maxMedia: 10, requiresMedia: false },
+  x: { id: 'x', label: 'X', color: '#0F1419', maxChars: 280, maxMedia: 4, requiresMedia: false },
+  linkedin: {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    color: '#0A66C2',
+    maxChars: 3000,
+    maxMedia: 9,
+    requiresMedia: false,
+  },
+  instagram: {
+    id: 'instagram',
+    label: 'Instagram',
+    color: '#E1306C',
+    maxChars: 2200,
+    maxMedia: 10,
+    requiresMedia: true,
+  },
+  facebook: {
+    id: 'facebook',
+    label: 'Facebook',
+    color: '#1877F2',
+    maxChars: 63206,
+    maxMedia: 10,
+    requiresMedia: false,
+  },
+  threads: {
+    id: 'threads',
+    label: 'Threads',
+    color: '#101010',
+    maxChars: 500,
+    maxMedia: 10,
+    requiresMedia: false,
+  },
 }
 
 export const PLATFORM_IDS = Object.keys(PLATFORMS) as PlatformId[]
@@ -60,7 +88,7 @@ export const APP_MAX_MEDIA_PER_POST = 4
 export const MAX_SCHEDULE_AHEAD_DAYS = 365
 export const MIN_SCHEDULE_LEAD_MS = 60_000
 export const MAX_STORED_MEDIA_BYTES = 450_000 // 450 KB payload max for LocalStorage safety
-export const MAX_MEDIA_ASSETS_TOTAL = 8        // Prevents LocalStorage QuotaExceeded crash
+export const MAX_MEDIA_ASSETS_TOTAL = 8 // Prevents LocalStorage QuotaExceeded crash
 ```
 
 Effective media cap in the composer = `min(APP_MAX_MEDIA_PER_POST, min(maxMedia of selected platforms))`.
@@ -79,7 +107,7 @@ export type ThemePreference = 'system' | 'light' | 'dark'
 export type TimeFormat = '12h' | '24h'
 export type ScheduleMode = 'now' | 'schedule' | 'queue' | 'draft'
 export type FailureCode =
-  | 'ACCOUNT_DISCONNECTED' | 'CONTENT_INVALID' | 'RATE_LIMITED' | 'MISSED' | 'MEDIA_MISSING'
+  'ACCOUNT_DISCONNECTED' | 'CONTENT_INVALID' | 'RATE_LIMITED' | 'MISSED' | 'MEDIA_MISSING'
 
 export interface PlatformMeta {
   id: PlatformId
@@ -98,16 +126,16 @@ export interface BaseEntity {
 
 export interface SocialAccount extends BaseEntity {
   platform: PlatformId
-  handle: string          // without leading @, 2–30 chars [A-Za-z0-9._]
-  displayName: string     // 1–40 chars
-  avatarHue: number       // 0–359, generated avatar color
+  handle: string // without leading @, 2–30 chars [A-Za-z0-9._]
+  displayName: string // 1–40 chars
+  avatarHue: number // 0–359, generated avatar color
   connected: boolean
 }
 
 export interface QueueSlot extends BaseEntity {
   accountId: string
   weekday: Weekday
-  time: string            // 'HH:mm' 24h, in the user's timezone
+  time: string // 'HH:mm' 24h, in the user's timezone
 }
 
 export interface MediaAsset extends BaseEntity {
@@ -115,8 +143,8 @@ export interface MediaAsset extends BaseEntity {
   mime: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif'
   width: number
   height: number
-  bytes: number           // size of stored (compressed) payload
-  dataUrl: string         // compressed data URL
+  bytes: number // size of stored (compressed) payload
+  dataUrl: string // compressed data URL
 }
 
 export interface PostMetrics {
@@ -134,31 +162,38 @@ export interface PostFailure {
 }
 
 export interface Post extends BaseEntity {
-  groupId: string                 // posts created together share a groupId
+  groupId: string // posts created together share a groupId
   accountId: string
   content: string
   mediaIds: string[]
   status: PostStatus
-  scheduledAt: ISODateString | null   // null only for drafts
+  scheduledAt: ISODateString | null // null only for drafts
   publishedAt: ISODateString | null
   source: 'manual' | 'queue'
-  attempts: number                // publish attempts so far
+  attempts: number // publish attempts so far
   nextRetryAt: ISODateString | null
   failure: PostFailure | null
-  metrics: PostMetrics | null     // only when published
+  metrics: PostMetrics | null // only when published
 }
 
 export interface AppSettings {
-  timezone: string                // IANA, default Intl.DateTimeFormat().resolvedOptions().timeZone
-  timeFormat: TimeFormat          // default '12h'
-  weekStartsOn: 0 | 1             // default 1
-  theme: ThemePreference          // default 'system'
-  simulateFailures: boolean       // default false
+  timezone: string // IANA, default Intl.DateTimeFormat().resolvedOptions().timeZone
+  timeFormat: TimeFormat // default '12h'
+  weekStartsOn: 0 | 1 // default 1
+  theme: ThemePreference // default 'system'
+  simulateFailures: boolean // default false
   calendarView: 'month' | 'week' | 'agenda' // default 'month' (mobile forces 'agenda' unless user chose otherwise)
 }
 
 export type ActivityType =
-  | 'created' | 'scheduled' | 'rescheduled' | 'published' | 'failed' | 'retried' | 'deleted' | 'duplicated'
+  | 'created'
+  | 'scheduled'
+  | 'rescheduled'
+  | 'published'
+  | 'failed'
+  | 'retried'
+  | 'deleted'
+  | 'duplicated'
 
 export interface ActivityEntry {
   id: string
@@ -168,53 +203,56 @@ export interface ActivityEntry {
   at: ISODateString
 }
 
-export interface ComposerDraft {      // transient autosave, not an entity
+export interface ComposerDraft {
+  // transient autosave, not an entity
   content: string
   accountIds: string[]
   mediaIds: string[]
   mode: ScheduleMode
-  date: string                       // 'yyyy-MM-dd' in user tz or ''
-  time: string                       // 'HH:mm' or ''
+  date: string // 'yyyy-MM-dd' in user tz or ''
+  time: string // 'HH:mm' or ''
   editingPostId: string | null
   savedAt: ISODateString
 }
 
 export type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E }
-export interface FieldErrors { [field: string]: string | undefined }
+export interface FieldErrors {
+  [field: string]: string | undefined
+}
 ```
 
 ### 3.1 Validation Rules (enforced by `src/lib/validation.ts`, used by composer + store actions + hydration)
 
-| Field | Rule |
-|---|---|
-| `id` | non-empty string |
-| `createdAt/updatedAt/scheduledAt/publishedAt/nextRetryAt` | parseable ISO; `updatedAt >= createdAt` |
-| `Account.handle` | `/^[A-Za-z0-9._]{2,30}$/`; unique per platform (case-insensitive) |
-| `Account.displayName` | trimmed, 1–40 chars |
-| `Post.content` | trimmed length ≤ strictest platform limit; if no media, length ≥ 1 |
-| `Post.mediaIds` | ≤ effective media cap; every id must exist in media store at schedule time |
-| Instagram | requires ≥ 1 media |
-| `Post.scheduledAt` | for `scheduled`: ≥ now + 60 s and ≤ now + 365 days (checked at create/reschedule only, not on hydrate) |
-| `Post.status` transitions | `draft→scheduled`, `scheduled→draft`, `scheduled→publishing`, `publishing→published|failed`, `failed→scheduled` (retry), `published` is terminal (editable? **no**; only duplicate/delete) |
-| `QueueSlot.time` | `/^([01]\d|2[0-3]):[0-5]\d$/`; unique (accountId, weekday, time); max 14 slots per account |
-| Media file | mime in allowed list; raw ≤ 10 MB; stored payload ≤ 700 KB after compression; ≤ 200 assets total |
-| `Settings.timezone` | must be accepted by `Intl.DateTimeFormat(undefined,{timeZone})` |
+| Field                                                     | Rule                                                                                                   |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `id`                                                      | non-empty string                                                                                       |
+| `createdAt/updatedAt/scheduledAt/publishedAt/nextRetryAt` | parseable ISO; `updatedAt >= createdAt`                                                                |
+| `Account.handle`                                          | `/^[A-Za-z0-9._]{2,30}$/`; unique per platform (case-insensitive)                                      |
+| `Account.displayName`                                     | trimmed, 1–40 chars                                                                                    |
+| `Post.content`                                            | trimmed length ≤ strictest platform limit; if no media, length ≥ 1                                     |
+| `Post.mediaIds`                                           | ≤ effective media cap; every id must exist in media store at schedule time                             |
+| Instagram                                                 | requires ≥ 1 media                                                                                     |
+| `Post.scheduledAt`                                        | for `scheduled`: ≥ now + 60 s and ≤ now + 365 days (checked at create/reschedule only, not on hydrate) |
+| `Post.status` transitions                                 | `draft→scheduled`, `scheduled→draft`, `scheduled→publishing`, `publishing→published                    | failed`, `failed→scheduled`(retry),`published` is terminal (editable? **no**; only duplicate/delete) |
+| `QueueSlot.time`                                          | `/^([01]\d                                                                                             | 2[0-3]):[0-5]\d$/`; unique (accountId, weekday, time); max 14 slots per account                      |
+| Media file                                                | mime in allowed list; raw ≤ 10 MB; stored payload ≤ 700 KB after compression; ≤ 200 assets total       |
+| `Settings.timezone`                                       | must be accepted by `Intl.DateTimeFormat(undefined,{timeZone})`                                        |
 
 Hydration rule: each persisted array is parsed with zod; **invalid records are dropped individually** (not the whole array) and counted; if any dropped, a one-time toast "N corrupted items were removed".
 
 ### 3.2 Storage Keys (`src/lib/storage.ts`)
 
-| Key | Content | Version const |
-|---|---|---|
-| `vpss:accounts` | `SocialAccount[]` | `1` |
-| `vpss:slots` | `QueueSlot[]` | `1` |
-| `vpss:posts` | `Post[]` | `1` |
-| `vpss:media` | `MediaAsset[]` | `1` |
-| `vpss:settings` | `AppSettings` | `1` |
-| `vpss:activity` | `ActivityEntry[]` (cap 200, newest first) | `1` |
-| `vpss:composer-draft` | `ComposerDraft` | `1` |
-| `vpss:scheduler-lease` | `{ tabId, expiresAt }` fallback lease | `1` |
-| `vpss:onboarding` | `{ dismissed: boolean }` | `1` |
+| Key                    | Content                                   | Version const |
+| ---------------------- | ----------------------------------------- | ------------- |
+| `vpss:accounts`        | `SocialAccount[]`                         | `1`           |
+| `vpss:slots`           | `QueueSlot[]`                             | `1`           |
+| `vpss:posts`           | `Post[]`                                  | `1`           |
+| `vpss:media`           | `MediaAsset[]`                            | `1`           |
+| `vpss:settings`        | `AppSettings`                             | `1`           |
+| `vpss:activity`        | `ActivityEntry[]` (cap 200, newest first) | `1`           |
+| `vpss:composer-draft`  | `ComposerDraft`                           | `1`           |
+| `vpss:scheduler-lease` | `{ tabId, expiresAt }` fallback lease     | `1`           |
+| `vpss:onboarding`      | `{ dismissed: boolean }`                  | `1`           |
 
 Envelope: `{ v: number, data: T }`. On version mismatch, run `migrations[key][fromVersion]` chain; if no migration exists, back up raw string to `vpss:backup:<key>:<timestamp>` (max 3 backups kept) and fall back to defaults.
 
@@ -222,7 +260,10 @@ Envelope: `{ v: number, data: T }`. On version mismatch, run `migrations[key][fr
 // src/lib/storage.ts
 import type { Result } from '@/types'
 
-export interface Envelope<T> { v: number; data: T }
+export interface Envelope<T> {
+  v: number
+  data: T
+}
 export type Migration = (data: unknown) => unknown
 export const NS = 'vpss:'
 
@@ -249,7 +290,8 @@ export function readEnvelope<T>(
   if (raw === null) return fallback
   try {
     const parsed = JSON.parse(raw) as Envelope<unknown>
-    if (typeof parsed !== 'object' || parsed === null || typeof parsed.v !== 'number') throw new Error('bad envelope')
+    if (typeof parsed !== 'object' || parsed === null || typeof parsed.v !== 'number')
+      throw new Error('bad envelope')
     let data = parsed.data
     let v = parsed.v
     if (v > version) throw new Error('future version')
@@ -266,7 +308,11 @@ export function readEnvelope<T>(
   }
 }
 
-export function writeEnvelope<T>(key: string, version: number, data: T): Result<true, 'quota' | 'unavailable' | 'unknown'> {
+export function writeEnvelope<T>(
+  key: string,
+  version: number,
+  data: T,
+): Result<true, 'quota' | 'unavailable' | 'unknown'> {
   if (!storageAvailable) return { ok: false, error: 'unavailable' }
   try {
     window.localStorage.setItem(key, JSON.stringify({ v: version, data } satisfies Envelope<T>))
@@ -274,7 +320,10 @@ export function writeEnvelope<T>(key: string, version: number, data: T): Result<
   } catch (e) {
     const isQuota =
       e instanceof DOMException &&
-      (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014)
+      (e.name === 'QuotaExceededError' ||
+        e.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+        e.code === 22 ||
+        e.code === 1014)
     return { ok: false, error: isQuota ? 'quota' : 'unknown' }
   }
 }
@@ -314,9 +363,9 @@ export interface PersistApi<T> {
   key: string
   version: number
   debounceMs?: number
-  read: () => T                    // returns the store slice to persist
-  apply: (data: T) => void         // applies an already-validated slice into the store
-  parse: (raw: unknown) => { data: T; dropped: number }  // zod-validated parse
+  read: () => T // returns the store slice to persist
+  apply: (data: T) => void // applies an already-validated slice into the store
+  parse: (raw: unknown) => { data: T; dropped: number } // zod-validated parse
   fallback: T
   migrations?: Record<number, (d: unknown) => unknown>
   onWriteError?: (reason: 'quota' | 'unavailable' | 'unknown') => void
@@ -340,7 +389,8 @@ export function persistencePlugin({ store }: PiniaPluginContext): void {
   const { data, dropped } = api.parse(raw)
   api.apply(data)
   if (dropped > 0) store.$state // no-op access to keep the store active; the UI store listens to `droppedCount`
-  ;(store as unknown as { droppedCount?: { value: number } }).droppedCount && ((store as unknown as { droppedCount: { value: number } }).droppedCount.value = dropped)
+  ;(store as unknown as { droppedCount?: { value: number } }).droppedCount &&
+    ((store as unknown as { droppedCount: { value: number } }).droppedCount.value = dropped)
 
   const flush = () => {
     if (applyingExternal) return
@@ -357,7 +407,9 @@ export function persistencePlugin({ store }: PiniaPluginContext): void {
     const fresh = readEnvelope<unknown>(api.key, api.version, api.fallback, api.migrations)
     applyingExternal = true
     api.apply(api.parse(fresh).data)
-    setTimeout(() => { applyingExternal = false }, 200)
+    setTimeout(() => {
+      applyingExternal = false
+    }, 200)
   })
 }
 ```
@@ -412,35 +464,35 @@ Path alias `@` → `src`. Routes are lazy-loaded (`() => import(...)`), each wra
 ### 5.1 Tokens (`src/assets/main.css`, Tailwind CSS-first `@theme`)
 
 ```css
-@import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
 @variant dark (&:where(.dark, :is(.dark *)));
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --color-brand-50:  oklch(0.97 0.02 265);
+  --color-brand-50: oklch(0.97 0.02 265);
   --color-brand-100: oklch(0.93 0.04 265);
   --color-brand-500: oklch(0.58 0.19 265);
-  --color-brand-600: oklch(0.52 0.20 265);
+  --color-brand-600: oklch(0.52 0.2 265);
   --color-brand-700: oklch(0.46 0.19 265);
 
-  --color-canvas:        oklch(0.97 0.005 260);   /* app background */
-  --color-surface:       oklch(1 0 0);            /* cards */
+  --color-canvas: oklch(0.97 0.005 260); /* app background */
+  --color-surface: oklch(1 0 0); /* cards */
   --color-surface-muted: oklch(0.96 0.006 260);
-  --color-line:          oklch(0.91 0.008 260);
-  --color-ink:           oklch(0.22 0.02 260);
-  --color-ink-muted:     oklch(0.50 0.02 260);
+  --color-line: oklch(0.91 0.008 260);
+  --color-ink: oklch(0.22 0.02 260);
+  --color-ink-muted: oklch(0.5 0.02 260);
 
-  --color-ok:      oklch(0.62 0.15 150);
-  --color-warn:    oklch(0.76 0.15 75);
-  --color-danger:  oklch(0.58 0.21 25);
-  --color-info:    oklch(0.62 0.14 235);
+  --color-ok: oklch(0.62 0.15 150);
+  --color-warn: oklch(0.76 0.15 75);
+  --color-danger: oklch(0.58 0.21 25);
+  --color-info: oklch(0.62 0.14 235);
 
   --radius-card: 1rem;
   --shadow-card: 0 1px 2px oklch(0.2 0.02 260 / 0.06), 0 4px 16px oklch(0.2 0.02 260 / 0.05);
-  --shadow-pop:  0 10px 40px oklch(0.2 0.02 260 / 0.18);
+  --shadow-pop: 0 10px 40px oklch(0.2 0.02 260 / 0.18);
 
   --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -455,31 +507,42 @@ Path alias `@` → `src`. Routes are lazy-loaded (`() => import(...)`), each wra
 }
 
 @layer base {
-  html { color-scheme: light; -webkit-tap-highlight-color: transparent; }
-  html.dark { color-scheme: dark; }
-  body { @apply bg-canvas text-ink font-sans antialiased; min-height: 100dvh; }
-  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
 }
 ```
 
 ### 5.2 Visual Language
 
-* App background `canvas`; **cards** `bg-surface rounded-[--radius-card] shadow-card border border-line`.
-* Post card anatomy (Buffer-like): left avatar + platform glyph badge; header (display name, `@handle`, relative time chip); body (content, 6-line clamp with explicit **"Show more"** button); media grid (1–4 images, 16:9 / 1:1 / 2×2 layouts); footer (status badge, metrics row if published, action buttons — always visible, kebab for secondary).
-* Timeline: sticky day headers (`Today`, `Tomorrow`, `Fri, Oct 9`) with a vertical rail dot + 1 px line on ≥ 768 px; plain stacked cards on mobile.
-* Status colors: draft = `ink-muted`, scheduled = `info`, publishing = `warn` (animated spinner, `motion-safe:`), published = `ok`, failed = `danger`.
-* Platform accent: 3 px left border on `PostCard` using `PLATFORMS[platform].color`.
-* Dark mode via `.dark` class on `<html>` (`useTheme` resolves `system` with `matchMedia`).
+- App background `canvas`; **cards** `bg-surface rounded-[--radius-card] shadow-card border border-line`.
+- Post card anatomy (Buffer-like): left avatar + platform glyph badge; header (display name, `@handle`, relative time chip); body (content, 6-line clamp with explicit **"Show more"** button); media grid (1–4 images, 16:9 / 1:1 / 2×2 layouts); footer (status badge, metrics row if published, action buttons — always visible, kebab for secondary).
+- Timeline: sticky day headers (`Today`, `Tomorrow`, `Fri, Oct 9`) with a vertical rail dot + 1 px line on ≥ 768 px; plain stacked cards on mobile.
+- Status colors: draft = `ink-muted`, scheduled = `info`, publishing = `warn` (animated spinner, `motion-safe:`), published = `ok`, failed = `danger`.
+- Platform accent: 3 px left border on `PostCard` using `PLATFORMS[platform].color`.
+- Dark mode via `.dark` class on `<html>` (`useTheme` resolves `system` with `matchMedia`).
 
 ### 5.3 Responsive Contract (mandatory validation matrix)
 
-| Viewport | Layout | Must verify |
-|---|---|---|
-| **360 px** | Single column, bottom nav (5 slots), composer = full-screen sheet, calendar = Agenda w/ week strip | No horizontal scroll; account chips scroll horizontally; 44 px targets; text not truncated in nav (labels ≤ 9 chars) |
-| **390 px** | Same as 360 | Safe-area insets (`env(safe-area-inset-bottom)`) on bottom nav + composer footer |
-| **430 px** | Same, wider cards, 2-col stat grid | Stat cards 2×2; post media grid keeps aspect ratio |
-| **768 px** | Collapsed icon rail (72 px) + content; composer = centered modal (max-w-2xl); calendar Month available | Composer preview next to editor in 2 columns; month cells show ≤ 2 chips + "+N more" **button** |
-| **1024 px+** | Sidebar 264 px + content; ≥ 1280 px adds right rail "Next up" | Month/Week views; drag-reschedule enabled alongside menu action |
+| Viewport     | Layout                                                                                                 | Must verify                                                                                                          |
+| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **360 px**   | Single column, bottom nav (5 slots), composer = full-screen sheet, calendar = Agenda w/ week strip     | No horizontal scroll; account chips scroll horizontally; 44 px targets; text not truncated in nav (labels ≤ 9 chars) |
+| **390 px**   | Same as 360                                                                                            | Safe-area insets (`env(safe-area-inset-bottom)`) on bottom nav + composer footer                                     |
+| **430 px**   | Same, wider cards, 2-col stat grid                                                                     | Stat cards 2×2; post media grid keeps aspect ratio                                                                   |
+| **768 px**   | Collapsed icon rail (72 px) + content; composer = centered modal (max-w-2xl); calendar Month available | Composer preview next to editor in 2 columns; month cells show ≤ 2 chips + "+N more" **button**                      |
+| **1024 px+** | Sidebar 264 px + content; ≥ 1280 px adds right rail "Next up"                                          | Month/Week views; drag-reschedule enabled alongside menu action                                                      |
 
 Breakpoints via `useBreakpoint()` (VueUse `useBreakpoints` with `sm=640, md=768, lg=1024, xl=1280`) exposing `isMobile (<768)`, `isTablet (768–1023)`, `isDesktop (≥1024)`.
 Hover rule: any hover-revealed UI must have an always-visible equivalent (kebab, button, or tap target).
@@ -490,114 +553,125 @@ Hover rule: any hover-revealed UI must have an always-visible equivalent (kebab,
 
 ### 6.1 UI Primitives (`components/ui`, Phase 2) — stateless, props/emits only
 
-| Component | Props (key) | Emits / Model | Notes |
-|---|---|---|---|
-| `BaseButton` | `variant: 'primary'\|'secondary'\|'ghost'\|'danger'`, `size: 'sm'\|'md'\|'lg'`, `loading`, `block`, `type` | `click` | `min-h-11`; spinner replaces label width-stably |
-| `BaseIconButton` | `label` (required, aria), `icon`, `variant`, `size` | `click` | 44×44 |
-| `BaseInput` | `label`, `error`, `hint`, `type`, `maxlength` | `v-model` | label always visible (no placeholder-as-label) |
-| `BaseTextarea` | `label`, `error`, `rows`, `autoGrow` | `v-model` | autosize via `scrollHeight` |
-| `BaseSelect` | `label`, `options: {value,label}[]`, `error` | `v-model` | native `<select>` styled |
-| `BaseSwitch` | `label`, `description` | `v-model` | `role="switch"` |
-| `BaseCheckbox` | `label` | `v-model` | |
-| `BaseSegmented` | `options`, `ariaLabel` | `v-model` | radiogroup semantics, arrow keys |
-| `BaseBadge` | `tone: 'neutral'\|'info'\|'ok'\|'warn'\|'danger'\|'brand'` | – | |
-| `BaseAvatar` | `name`, `hue`, `size` | – | initials on `hsl(hue 70% 45%)` |
-| `BaseCard` | `as`, `padding`, `interactive` | – | |
-| `BaseModal` | `open`, `title`, `size` | `update:open`, `closed` | Teleport, focus trap, ESC, scroll lock, `aria-modal` |
-| `BaseSheet` | `open`, `title`, `side: 'bottom'\|'full'` | `update:open` | mobile bottom/full-screen sheet; swipe-down-to-close is **additive**, close button always present |
-| `BaseMenu` | `items: {id,label,icon?,tone?,disabled?}[]`, `label` | `select(id)` | click/tap to open, keyboard nav, closes on outside tap |
-| `BaseToastHost` | – (reads `useUiStore`) | – | stack bottom-center mobile / bottom-right desktop; action button support (Undo) |
-| `BaseTabs` | `tabs`, `ariaLabel` | `v-model` | scrollable on mobile |
-| `BaseSkeleton` | `variant: 'text'\|'card'\|'circle'` | – | |
-| `BaseEmptyState` | `icon`, `title`, `description` | slot `action` | |
-| `BaseSpinner` | `size` | – | |
-| `BaseProgressRing` | `value`, `max`, `tone` | – | used by `CharCounter` |
-| `BaseBanner` | `tone`, `dismissible` | `dismiss` | |
+| Component          | Props (key)                                                                                                | Emits / Model           | Notes                                                                                             |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------- |
+| `BaseButton`       | `variant: 'primary'\|'secondary'\|'ghost'\|'danger'`, `size: 'sm'\|'md'\|'lg'`, `loading`, `block`, `type` | `click`                 | `min-h-11`; spinner replaces label width-stably                                                   |
+| `BaseIconButton`   | `label` (required, aria), `icon`, `variant`, `size`                                                        | `click`                 | 44×44                                                                                             |
+| `BaseInput`        | `label`, `error`, `hint`, `type`, `maxlength`                                                              | `v-model`               | label always visible (no placeholder-as-label)                                                    |
+| `BaseTextarea`     | `label`, `error`, `rows`, `autoGrow`                                                                       | `v-model`               | autosize via `scrollHeight`                                                                       |
+| `BaseSelect`       | `label`, `options: {value,label}[]`, `error`                                                               | `v-model`               | native `<select>` styled                                                                          |
+| `BaseSwitch`       | `label`, `description`                                                                                     | `v-model`               | `role="switch"`                                                                                   |
+| `BaseCheckbox`     | `label`                                                                                                    | `v-model`               |                                                                                                   |
+| `BaseSegmented`    | `options`, `ariaLabel`                                                                                     | `v-model`               | radiogroup semantics, arrow keys                                                                  |
+| `BaseBadge`        | `tone: 'neutral'\|'info'\|'ok'\|'warn'\|'danger'\|'brand'`                                                 | –                       |                                                                                                   |
+| `BaseAvatar`       | `name`, `hue`, `size`                                                                                      | –                       | initials on `hsl(hue 70% 45%)`                                                                    |
+| `BaseCard`         | `as`, `padding`, `interactive`                                                                             | –                       |                                                                                                   |
+| `BaseModal`        | `open`, `title`, `size`                                                                                    | `update:open`, `closed` | Teleport, focus trap, ESC, scroll lock, `aria-modal`                                              |
+| `BaseSheet`        | `open`, `title`, `side: 'bottom'\|'full'`                                                                  | `update:open`           | mobile bottom/full-screen sheet; swipe-down-to-close is **additive**, close button always present |
+| `BaseMenu`         | `items: {id,label,icon?,tone?,disabled?}[]`, `label`                                                       | `select(id)`            | click/tap to open, keyboard nav, closes on outside tap                                            |
+| `BaseToastHost`    | – (reads `useUiStore`)                                                                                     | –                       | stack bottom-center mobile / bottom-right desktop; action button support (Undo)                   |
+| `BaseTabs`         | `tabs`, `ariaLabel`                                                                                        | `v-model`               | scrollable on mobile                                                                              |
+| `BaseSkeleton`     | `variant: 'text'\|'card'\|'circle'`                                                                        | –                       |                                                                                                   |
+| `BaseEmptyState`   | `icon`, `title`, `description`                                                                             | slot `action`           |                                                                                                   |
+| `BaseSpinner`      | `size`                                                                                                     | –                       |                                                                                                   |
+| `BaseProgressRing` | `value`, `max`, `tone`                                                                                     | –                       | used by `CharCounter`                                                                             |
+| `BaseBanner`       | `tone`, `dismissible`                                                                                      | `dismiss`               |                                                                                                   |
 
 ### 6.2 Compound Components & Features (Phase 3)
 
-| Component | Responsibility | Inputs → Outputs |
-|---|---|---|
-| `PlatformIcon` | SVG glyph per platform (inline, no remote assets) | `platform`, `size` |
-| `PostStatusBadge` | status → tone + icon + label | `status` |
-| `MediaGrid` | 1–4 image layout with aspect handling, tap opens `MediaLightbox` modal | `mediaIds` |
-| `PostMetricsRow` | impressions/likes/comments/shares formatted (`Intl.NumberFormat` compact) | `metrics` |
-| `PostActionsMenu` | actions per status (see matrix below) | `post` → emits action id |
-| `PostCard` | full card anatomy | `post`, `compact?` → `action(postId, actionId)` |
-| `AccountPicker` | horizontally scrollable avatar chips, multi-select, disabled state for disconnected | `v-model: string[]` |
-| `CharCounter` | ring + remaining count, danger when negative | `used`, `limit`, `limitedBy` |
-| `ComposerEditor` | textarea + counter + emoji-free toolbar (hashtag insert `#`, mention `@` buttons) + media uploader | `v-model` |
-| `MediaUploader` | file input (`accept`, `multiple`), drag-drop zone on desktop, **"Add photos" button always**, thumbnails with remove button | `v-model: string[]` |
-| `PlatformPreview` | tabbed per selected channel mock (avatar, name, content with truncation rule, media) | `content`, `mediaIds`, `accounts` |
-| `ScheduleControls` | `BaseSegmented` for mode + date/time inputs (`type="date"`, `type="time"`) + resolved-time summary ("Fri, Oct 9 · 9:30 AM (Asia/Jakarta)") + next-queue-slot preview | `v-model` form |
-| `ComposerSheet` | orchestrates the form; modal ≥ 768, full sheet < 768; autosave; confirm-discard | store-driven |
-| `TimelineFilters` | account chip filter + status segmented | `v-model` |
-| `TimelineDayGroup` | sticky header + cards | `dayKey`, `posts` |
-| `StatCard` | label, value, delta caption, icon | |
-| `NextUpCard` | next scheduled post countdown (`useNow`) | |
-| `OnboardingCard` | first-run: "Connect channel / Load demo data / Dismiss" | |
-| `ChannelCard` | account row with status badge, connect/disconnect, edit name, remove | |
-| `ConnectChannelForm` | platform select + handle + display name | |
-| `SlotEditor` | per-account weekly grid: 7 `WeekdaySlotRow`s; stacked flex layout for <640px (header with add-input on top, chips wrapping below) to prevent horizontal blowouts | |
-| `UpcomingQueueList` | next 10 scheduled `source:'queue'` posts per account | |
-| `CalendarToolbar` | prev/next/today buttons, view segmented, title | |
-| `MonthGrid` / `WeekGrid` / `AgendaList` | views; `DayCell` is tap target opening a day sheet ("N posts" + "Add post on this day") | |
-| `CalendarPostChip` | compact post chip: time, platform dot, 1-line text; draggable (pointer) | |
-| `ConfirmDialog` | promise-based via `useConfirm()` | |
+| Component                               | Responsibility                                                                                                                                                       | Inputs → Outputs                                |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `PlatformIcon`                          | SVG glyph per platform (inline, no remote assets)                                                                                                                    | `platform`, `size`                              |
+| `PostStatusBadge`                       | status → tone + icon + label                                                                                                                                         | `status`                                        |
+| `MediaGrid`                             | 1–4 image layout with aspect handling, tap opens `MediaLightbox` modal                                                                                               | `mediaIds`                                      |
+| `PostMetricsRow`                        | impressions/likes/comments/shares formatted (`Intl.NumberFormat` compact)                                                                                            | `metrics`                                       |
+| `PostActionsMenu`                       | actions per status (see matrix below)                                                                                                                                | `post` → emits action id                        |
+| `PostCard`                              | full card anatomy                                                                                                                                                    | `post`, `compact?` → `action(postId, actionId)` |
+| `AccountPicker`                         | horizontally scrollable avatar chips, multi-select, disabled state for disconnected                                                                                  | `v-model: string[]`                             |
+| `CharCounter`                           | ring + remaining count, danger when negative                                                                                                                         | `used`, `limit`, `limitedBy`                    |
+| `ComposerEditor`                        | textarea + counter + emoji-free toolbar (hashtag insert `#`, mention `@` buttons) + media uploader                                                                   | `v-model`                                       |
+| `MediaUploader`                         | file input (`accept`, `multiple`), drag-drop zone on desktop, **"Add photos" button always**, thumbnails with remove button                                          | `v-model: string[]`                             |
+| `PlatformPreview`                       | tabbed per selected channel mock (avatar, name, content with truncation rule, media)                                                                                 | `content`, `mediaIds`, `accounts`               |
+| `ScheduleControls`                      | `BaseSegmented` for mode + date/time inputs (`type="date"`, `type="time"`) + resolved-time summary ("Fri, Oct 9 · 9:30 AM (Asia/Jakarta)") + next-queue-slot preview | `v-model` form                                  |
+| `ComposerSheet`                         | orchestrates the form; modal ≥ 768, full sheet < 768; autosave; confirm-discard                                                                                      | store-driven                                    |
+| `TimelineFilters`                       | account chip filter + status segmented                                                                                                                               | `v-model`                                       |
+| `TimelineDayGroup`                      | sticky header + cards                                                                                                                                                | `dayKey`, `posts`                               |
+| `StatCard`                              | label, value, delta caption, icon                                                                                                                                    |                                                 |
+| `NextUpCard`                            | next scheduled post countdown (`useNow`)                                                                                                                             |                                                 |
+| `OnboardingCard`                        | first-run: "Connect channel / Load demo data / Dismiss"                                                                                                              |                                                 |
+| `ChannelCard`                           | account row with status badge, connect/disconnect, edit name, remove                                                                                                 |                                                 |
+| `ConnectChannelForm`                    | platform select + handle + display name                                                                                                                              |                                                 |
+| `SlotEditor`                            | per-account weekly grid: 7 `WeekdaySlotRow`s; stacked flex layout for <640px (header with add-input on top, chips wrapping below) to prevent horizontal blowouts     |                                                 |
+| `UpcomingQueueList`                     | next 10 scheduled `source:'queue'` posts per account                                                                                                                 |                                                 |
+| `CalendarToolbar`                       | prev/next/today buttons, view segmented, title                                                                                                                       |                                                 |
+| `MonthGrid` / `WeekGrid` / `AgendaList` | views; `DayCell` is tap target opening a day sheet ("N posts" + "Add post on this day")                                                                              |                                                 |
+| `CalendarPostChip`                      | compact post chip: time, platform dot, 1-line text; draggable (pointer)                                                                                              |                                                 |
+| `ConfirmDialog`                         | promise-based via `useConfirm()`                                                                                                                                     |                                                 |
 
 #### Post Action Matrix
 
-| Status | Actions (always reachable via visible button or kebab) |
-|---|---|
-| `draft` | Edit · Schedule… · Add to queue · Duplicate · Delete |
-| `scheduled` | Edit · Reschedule… · Publish now · Move to drafts · Duplicate · Delete |
-| `publishing` | (none; spinner, disabled kebab) |
-| `published` | Duplicate · Delete |
-| `failed` | Retry · Edit · Reschedule… · Duplicate · Delete (failure message shown inline on card) |
+| Status       | Actions (always reachable via visible button or kebab)                                 |
+| ------------ | -------------------------------------------------------------------------------------- |
+| `draft`      | Edit · Schedule… · Add to queue · Duplicate · Delete                                   |
+| `scheduled`  | Edit · Reschedule… · Publish now · Move to drafts · Duplicate · Delete                 |
+| `publishing` | (none; spinner, disabled kebab)                                                        |
+| `published`  | Duplicate · Delete                                                                     |
+| `failed`     | Retry · Edit · Reschedule… · Duplicate · Delete (failure message shown inline on card) |
 
 ---
 
 ## 7. Pinia Stores (Phase 4) — setup stores, single responsibility
 
 ### 7.1 `useSettingsStore`
+
 State: `settings: AppSettings`. Getters: `tz`, `is24h`. Actions: `update(patch)` (validates timezone; invalid → ignored + returns error), `resetToDefaults()`. Side-effect watchers live in `useTheme` (adds/removes `dark` class).
 
 ### 7.2 `useAccountsStore`
+
 State: `accounts: SocialAccount[]`. Getters: `byId: Map`, `connected`, `forPlatform(p)`. Actions:
-* `add(input)` → validates (handle unique per platform) → `Result<SocialAccount>`.
-* `rename(id, displayName)`, `setConnected(id, boolean)`.
-* `remove(id)` → cascades: delete account's `slots` (slots store), delete account's posts (posts store, excluding nothing), run media GC; returns counts so the UI can toast "Removed @handle and 3 posts" with **Undo** (snapshot held in UI store for 8 s).
+
+- `add(input)` → validates (handle unique per platform) → `Result<SocialAccount>`.
+- `rename(id, displayName)`, `setConnected(id, boolean)`.
+- `remove(id)` → cascades: delete account's `slots` (slots store), delete account's posts (posts store, excluding nothing), run media GC; returns counts so the UI can toast "Removed @handle and 3 posts" with **Undo** (snapshot held in UI store for 8 s).
 
 ### 7.3 `useSlotsStore`
+
 State: `slots: QueueSlot[]`. Actions: `add(accountId, weekday, time)` (validates uniqueness + max 14), `remove(id)`, `forAccount(accountId)` (sorted weekday asc, time asc), `copyToAll(accountId)` (replace other accounts' slots with this account's pattern — confirmation required), `seedDefault(accountId)` (Mon–Fri 09:00 & 17:00).
 
 ### 7.4 `useMediaStore`
+
 State: `assets: MediaAsset[]`. Actions: `addFiles(files: File[])` → uses `lib/media.ts` → `Result<MediaAsset>[]`; `remove(id)`; `gc(referencedIds: Set<string>)`. Getter: `byId`, `totalBytes`. Writes can hit quota → `onWriteError('quota')` → toast "Storage is full. Remove media or old posts." and the **last add is rolled back** (store keeps `lastAddedIds` for rollback).
 
 ### 7.5 `usePostsStore`
+
 State: `posts: Post[]`. Getters (all `computed`, memoized):
-* `byId: Map<string, Post>`
-* `byDay: Map<'yyyy-MM-dd' (user tz), Post[]>` sorted by `scheduledAt`
-* `scheduled`, `drafts`, `published`, `failed`
-* `nextUp: Post | null`
-* `counts: { scheduled, publishedThisWeek, failed, drafts }`
+
+- `byId: Map<string, Post>`
+- `byDay: Map<'yyyy-MM-dd' (user tz), Post[]>` sorted by `scheduledAt`
+- `scheduled`, `drafts`, `published`, `failed`
+- `nextUp: Post | null`
+- `counts: { scheduled, publishedThisWeek, failed, drafts }`
 
 Actions (each appends an `ActivityEntry` and returns `Result`):
-* `createGroup(form: ComposerFormValue)` → creates one `Post` per account (same `groupId`); mode handling:
-  * `draft` → `status:'draft', scheduledAt: null`
-  * `schedule` → `status:'scheduled'`, `scheduledAt = zonedToUtc(date,time,tz)`
-  * `queue` → per account `computeNextSlot(...)` (accounts without slots → error "No posting times for @handle" and that account is skipped; others proceed; result lists skipped accounts); successive queue picks for multiple posts must consider already-assigned minutes (uses live store state, so sequential inserts are safe)
-  * `now` → `status:'scheduled', scheduledAt = now` then calls `schedulerStore.tick()` immediately
-* `update(id, patch)` (only for `draft|scheduled|failed`), `reschedule(id, isoUtc)` (validates lead time; resets `failure`, `attempts` stays, `status:'scheduled'`), `moveToDraft(id)`, `duplicate(id)` (→ draft copy, `source:'manual'`, same media), `remove(id)` (with 8 s undo snapshot), `retry(id)` (→ `scheduled` at now + 5 s, `failure:null`, `nextRetryAt:null`), `markPublishing/markPublished/markFailed` (used only by scheduler).
-* `replaceFromStorage()` (re-hydrate from `localStorage` right before the engine mutates — see §9).
+
+- `createGroup(form: ComposerFormValue)` → creates one `Post` per account (same `groupId`); mode handling:
+  - `draft` → `status:'draft', scheduledAt: null`
+  - `schedule` → `status:'scheduled'`, `scheduledAt = zonedToUtc(date,time,tz)`
+  - `queue` → per account `computeNextSlot(...)` (accounts without slots → error "No posting times for @handle" and that account is skipped; others proceed; result lists skipped accounts); successive queue picks for multiple posts must consider already-assigned minutes (uses live store state, so sequential inserts are safe)
+  - `now` → `status:'scheduled', scheduledAt = now` then calls `schedulerStore.tick()` immediately
+- `update(id, patch)` (only for `draft|scheduled|failed`), `reschedule(id, isoUtc)` (validates lead time; resets `failure`, `attempts` stays, `status:'scheduled'`), `moveToDraft(id)`, `duplicate(id)` (→ draft copy, `source:'manual'`, same media), `remove(id)` (with 8 s undo snapshot), `retry(id)` (→ `scheduled` at now + 5 s, `failure:null`, `nextRetryAt:null`), `markPublishing/markPublished/markFailed` (used only by scheduler).
+- `replaceFromStorage()` (re-hydrate from `localStorage` right before the engine mutates — see §9).
 
 ### 7.6 `useActivityStore`
+
 `entries` capped at 200 (`unshift` + `slice`). `log(type, message, postId?)`. Used for the "Recent activity" list on Dashboard (last 8).
 
 ### 7.7 `useSchedulerStore`
+
 State: `running`, `lastTickAt`, `tabId` (`newId()`), `isPublishingIds: Set<string>`. Actions: `start()`, `stop()`, `tick()`. Detailed in §9.
 
 ### 7.8 `useUiStore` (not persisted)
+
 State: `composer: { open: boolean; editingPostId: string | null; presetDate?: string; presetAccountIds?: string[] }`, `toasts: Toast[]`, `moreSheetOpen`, `storageBannerDismissed`. Actions: `openComposer(opts?)`, `closeComposer()`, `toast({tone,message,actionLabel?,onAction?,durationMs?=5000})`, `dismissToast(id)`.
 
 ---
@@ -652,7 +726,12 @@ export function relativeTime(iso: string, now: Date): string {
 }
 
 export function isValidTimeZone(tz: string): boolean {
-  try { new Intl.DateTimeFormat(undefined, { timeZone: tz }); return true } catch { return false }
+  try {
+    new Intl.DateTimeFormat(undefined, { timeZone: tz })
+    return true
+  } catch {
+    return false
+  }
 }
 ```
 
@@ -661,15 +740,20 @@ DST rule: if a chosen local time does not exist (spring-forward gap) `TZDate` no
 ### 8.2 Validation (`src/lib/validation.ts`)
 
 ```ts
-import { APP_MAX_MEDIA_PER_POST, MAX_SCHEDULE_AHEAD_DAYS, MIN_SCHEDULE_LEAD_MS, PLATFORMS } from '@/lib/platforms'
+import {
+  APP_MAX_MEDIA_PER_POST,
+  MAX_SCHEDULE_AHEAD_DAYS,
+  MIN_SCHEDULE_LEAD_MS,
+  PLATFORMS,
+} from '@/lib/platforms'
 import type { FieldErrors, PlatformId, ScheduleMode, SocialAccount } from '@/types'
 
 export interface ComposerValidationInput {
   content: string
-  accounts: SocialAccount[]        // selected accounts
+  accounts: SocialAccount[] // selected accounts
   mediaCount: number
   mode: ScheduleMode
-  scheduledAtIso: string | null    // resolved UTC for 'schedule'
+  scheduledAtIso: string | null // resolved UTC for 'schedule'
   now: Date
   hasSlotsFor: (accountId: string) => boolean
 }
@@ -692,25 +776,33 @@ export function validateComposer(i: ComposerValidationInput): FieldErrors {
   const platforms = i.accounts.map((a) => a.platform)
   const lim = strictestLimit(platforms)
 
-  if (i.mode !== 'draft' && i.accounts.length === 0) errors.accounts = 'Select at least one channel.'
-  if (i.mode !== 'draft' && i.accounts.some((a) => !a.connected)) errors.accounts = 'A selected channel is disconnected.'
+  if (i.mode !== 'draft' && i.accounts.length === 0)
+    errors.accounts = 'Select at least one channel.'
+  if (i.mode !== 'draft' && i.accounts.some((a) => !a.connected))
+    errors.accounts = 'A selected channel is disconnected.'
   if (text.length === 0 && i.mediaCount === 0) errors.content = 'Write something or add media.'
-  if (lim && text.length > lim.limit) errors.content = `Too long for ${PLATFORMS[lim.by].label} (${text.length}/${lim.limit}).`
-  if (i.mediaCount > effectiveMediaCap(platforms)) errors.media = `Too many media for the selected channels (max ${effectiveMediaCap(platforms)}).`
-  if (i.mode !== 'draft' && platforms.includes('instagram') && i.mediaCount === 0) errors.media = 'Instagram posts need at least one image.'
+  if (lim && text.length > lim.limit)
+    errors.content = `Too long for ${PLATFORMS[lim.by].label} (${text.length}/${lim.limit}).`
+  if (i.mediaCount > effectiveMediaCap(platforms))
+    errors.media = `Too many media for the selected channels (max ${effectiveMediaCap(platforms)}).`
+  if (i.mode !== 'draft' && platforms.includes('instagram') && i.mediaCount === 0)
+    errors.media = 'Instagram posts need at least one image.'
 
   if (i.mode === 'schedule') {
     if (!i.scheduledAtIso) errors.schedule = 'Pick a date and time.'
     else {
       const t = new Date(i.scheduledAtIso).getTime()
       if (Number.isNaN(t)) errors.schedule = 'Invalid date or time.'
-      else if (t < i.now.getTime() + MIN_SCHEDULE_LEAD_MS) errors.schedule = 'Pick a time at least 1 minute from now.'
-      else if (t > i.now.getTime() + MAX_SCHEDULE_AHEAD_DAYS * 86_400_000) errors.schedule = 'Scheduling is limited to 1 year ahead.'
+      else if (t < i.now.getTime() + MIN_SCHEDULE_LEAD_MS)
+        errors.schedule = 'Pick a time at least 1 minute from now.'
+      else if (t > i.now.getTime() + MAX_SCHEDULE_AHEAD_DAYS * 86_400_000)
+        errors.schedule = 'Scheduling is limited to 1 year ahead.'
     }
   }
   if (i.mode === 'queue') {
     const missing = i.accounts.filter((a) => !i.hasSlotsFor(a.id))
-    if (missing.length > 0) errors.schedule = `Add posting times first for: ${missing.map((m) => '@' + m.handle).join(', ')}.`
+    if (missing.length > 0)
+      errors.schedule = `Add posting times first for: ${missing.map((m) => '@' + m.handle).join(', ')}.`
   }
   return errors
 }
@@ -743,7 +835,12 @@ export function computeNextSlot(
 
   const taken = new Set(
     posts
-      .filter((p) => p.accountId === accountId && p.scheduledAt && (p.status === 'scheduled' || p.status === 'publishing'))
+      .filter(
+        (p) =>
+          p.accountId === accountId &&
+          p.scheduledAt &&
+          (p.status === 'scheduled' || p.status === 'publishing'),
+      )
       .map((p) => minuteKey(p.scheduledAt as string)),
   )
   const earliest = now.getTime() + LEAD_MS
@@ -773,6 +870,7 @@ Edge cases: all slots taken for 60 days → `null` → treated as "No free queue
 ### 8.4 Media Pipeline (`src/lib/media.ts`)
 
 Algorithm `processImage(file): Promise<Result<Omit<MediaAsset,'id'|'createdAt'|'updatedAt'>>>`:
+
 1. Reject if mime ∉ allowed list → `"Unsupported file type"`; reject if `file.size > 10 MB` → `"File is larger than 10 MB"`.
 2. GIF: if `file.size ≤ 700 KB` keep as-is (read via `FileReader.readAsDataURL`), else reject `"GIF is too large (max 700 KB)"`.
 3. Others: `createImageBitmap(file)` → scale so `max(width,height) ≤ 1600` → draw onto `OffscreenCanvas` (fallback `document.createElement('canvas')`) → `toBlob('image/jpeg', q)` for `q` in `[0.82, 0.7, 0.6, 0.5]` until blob ≤ 700 KB; if still too large reduce max dimension by 0.75 and repeat (max 3 loops) else reject `"Image could not be compressed enough"`. (PNG with transparency is flattened onto white.)
@@ -786,6 +884,7 @@ Algorithm `processImage(file): Promise<Result<Omit<MediaAsset,'id'|'createdAt'|'
 State: `content`, `accountIds`, `mediaIds`, `mode`, `date`, `time`, `editingPostId`. Derived: `selectedAccounts`, `limit` (strictest), `used`, `mediaCap`, `scheduledAtIso`, `errors` (live via `validateComposer`, but **displayed** only after first submit attempt or field blur), `isDirty`, `canSubmit`, `queuePreview` (Map accountId → next slot ISO).
 
 Flow:
+
 1. **Open (new):** restore `vpss:composer-draft` if present and `savedAt` < 7 days (show banner "Restored your unsaved draft · Discard"); else defaults: mode `schedule`, date = today (user tz), time = next full hour + 1 h, `accountIds` = presets or the single connected account if exactly one.
 2. **Open (edit):** hydrate from post (single account locked; mode `schedule` if scheduled, `draft` if draft; failed → `schedule`).
 3. **Autosave:** watch (debounce 400 ms) → `writeEnvelope('vpss:composer-draft')`; cleared on successful submit or explicit discard.
@@ -798,50 +897,52 @@ Edge cases: switching mode to `draft` clears schedule errors; deselecting all ac
 
 ### 8.6 Timeline (Dashboard) Logic
 
-* Inputs: `postsStore.posts`, filter `{ accountId: string | 'all', status: 'upcoming' | 'published' | 'failed' | 'drafts' }`.
-* `upcoming` = `scheduled|publishing` ordered asc; `published` = desc; `failed` = desc; `drafts` = by `updatedAt` desc (grouped under "Drafts" single group).
-* Group by `dayKey(scheduledAt)`; render first **7 day-groups**, then a "Show next 7 days" button (explicit button, no scroll-hijack).
-* Empty states: no accounts → "Connect your first channel" CTA; accounts but no posts → "Nothing scheduled yet" + **Create post**; filtered-empty → "No posts match" + **Clear filters**.
-* Loading: `isHydrated` false → 3 `BaseSkeleton card`s; (hydration is synchronous but the skeleton shows for route-level lazy chunk loading).
+- Inputs: `postsStore.posts`, filter `{ accountId: string | 'all', status: 'upcoming' | 'published' | 'failed' | 'drafts' }`.
+- `upcoming` = `scheduled|publishing` ordered asc; `published` = desc; `failed` = desc; `drafts` = by `updatedAt` desc (grouped under "Drafts" single group).
+- Group by `dayKey(scheduledAt)`; render first **7 day-groups**, then a "Show next 7 days" button (explicit button, no scroll-hijack).
+- Empty states: no accounts → "Connect your first channel" CTA; accounts but no posts → "Nothing scheduled yet" + **Create post**; filtered-empty → "No posts match" + **Clear filters**.
+- Loading: `isHydrated` false → 3 `BaseSkeleton card`s; (hydration is synchronous but the skeleton shows for route-level lazy chunk loading).
 
 ### 8.7 Calendar Logic (`useCalendarGrid`)
 
-* `anchor: Ref<Date>` in user tz; `view: 'month'|'week'|'agenda'` (mobile < 768 defaults/forces `agenda` for month data density: the month view is allowed on mobile only as a compact dot-grid (7 cols, dots per day colored by platform, max 3 dots) that **selects a day** which then lists that day's posts below — fully tap-based).
-* Month grid = 6 rows × 7 columns starting at `weekStartsOn`; each cell: `{ key, inMonth, isToday, posts }` from `postsStore.byDay`.
-* Week grid = 7 columns × hour rows 00–23 (scrollable body, scroll to current hour or first post on mount); posts positioned by time (chips stack when same hour).
-* Agenda = sorted list for the visible range (week on mobile) grouped by day with empty-day rows "No posts · Add".
-* Chips show `HH:mm`, platform dot, 1-line content, status ring. Tapping a chip opens a `PostPreviewSheet` (card + actions) — never relies on hover tooltips.
-* **Drag-reschedule (`useDragReschedule`)** — desktop/tablet Month + Week:
+- `anchor: Ref<Date>` in user tz; `view: 'month'|'week'|'agenda'` (mobile < 768 defaults/forces `agenda` for month data density: the month view is allowed on mobile only as a compact dot-grid (7 cols, dots per day colored by platform, max 3 dots) that **selects a day** which then lists that day's posts below — fully tap-based).
+- Month grid = 6 rows × 7 columns starting at `weekStartsOn`; each cell: `{ key, inMonth, isToday, posts }` from `postsStore.byDay`.
+- Week grid = 7 columns × hour rows 00–23 (scrollable body, scroll to current hour or first post on mount); posts positioned by time (chips stack when same hour).
+- Agenda = sorted list for the visible range (week on mobile) grouped by day with empty-day rows "No posts · Add".
+- Chips show `HH:mm`, platform dot, 1-line content, status ring. Tapping a chip opens a `PostPreviewSheet` (card + actions) — never relies on hover tooltips.
+- **Drag-reschedule (`useDragReschedule`)** — desktop/tablet Month + Week:
   1. `pointerdown` on chip (only `scheduled|draft` with `scheduledAt`) → start timer 250 ms for touch / begin on 4 px move for mouse.
   2. On start: `setPointerCapture`, create floating ghost (Teleport to body, `pointer-events:none`), set `touch-action:none` on chip during drag only.
   3. `pointermove`: `document.elementFromPoint(x,y)?.closest('[data-drop-day]')` → highlight target day cell.
   4. `pointerup` over valid target: compute new ISO = target day + original local time (Week view: snapped to 15-min from Y position) → validate lead time (≥ now + 1 min) → `postsStore.reschedule`; toast "Moved to Oct 9, 9:30 AM" with **Undo**. Invalid/Esc/cancel → ghost animates back.
   5. Always provide the non-drag path: `PostActionsMenu → Reschedule…` opens `RescheduleDialog` (date + time inputs). On mobile this is the **only** reschedule path (drag disabled < 768).
-* Day tap on empty area/`+` button → `uiStore.openComposer({ presetDate })`.
+- Day tap on empty area/`+` button → `uiStore.openComposer({ presetDate })`.
 
 ### 8.8 Queue Page Logic
 
-* Per-account tab/selector (horizontal `BaseTabs` of account avatars).
-* `SlotEditor`: 7 weekday rows; each shows slot chips (time + remove `×` button, 44 px); an **Add time** inline form (time input + "Add"); rules enforced via `slotsStore.add` Result → inline error.
-* Actions: **Use default times**, **Copy to all channels** (confirm), **Clear all** (confirm).
-* `UpcomingQueueList` shows next 10 posts where `source === 'queue'` for the account, each with PostCard `compact` and reschedule/delete.
-* Empty: account has no slots → hero "Set your posting times" with **Use default times** button.
+- Per-account tab/selector (horizontal `BaseTabs` of account avatars).
+- `SlotEditor`: 7 weekday rows; each shows slot chips (time + remove `×` button, 44 px); an **Add time** inline form (time input + "Add"); rules enforced via `slotsStore.add` Result → inline error.
+- Actions: **Use default times**, **Copy to all channels** (confirm), **Clear all** (confirm).
+- `UpcomingQueueList` shows next 10 posts where `source === 'queue'` for the account, each with PostCard `compact` and reschedule/delete.
+- Empty: account has no slots → hero "Set your posting times" with **Use default times** button.
 
 ### 8.9 Channels & Settings
 
-* Channels: grid of `ChannelCard`; **Connect channel** opens form (platform, handle, display name; uniqueness error inline). `Disconnect` sets `connected:false` and warns "N scheduled posts for this channel will fail until you reconnect." (confirm). `Remove` cascades with Undo.
-* Settings sections: *Appearance* (theme segmented), *Time* (timezone select populated by `Intl.supportedValuesOf('timeZone')` with fallback list when unsupported; 12/24h; week start), *Simulation* (`simulateFailures` switch with explanation), *Data* (Export JSON — builds Blob → `<a download>`; Import JSON — file input, zod-validated, preview counts, **Replace all** confirm; Reset everything — type-to-confirm "RESET"; **Load demo data** — only enabled when there are no posts or after confirm), *Storage usage* meter (`navigator.storage.estimate()` when available else computed bytes of all `vpss:*` keys).
+- Channels: grid of `ChannelCard`; **Connect channel** opens form (platform, handle, display name; uniqueness error inline). `Disconnect` sets `connected:false` and warns "N scheduled posts for this channel will fail until you reconnect." (confirm). `Remove` cascades with Undo.
+- Settings sections: _Appearance_ (theme segmented), _Time_ (timezone select populated by `Intl.supportedValuesOf('timeZone')` with fallback list when unsupported; 12/24h; week start), _Simulation_ (`simulateFailures` switch with explanation), _Data_ (Export JSON — builds Blob → `<a download>`; Import JSON — file input, zod-validated, preview counts, **Replace all** confirm; Reset everything — type-to-confirm "RESET"; **Load demo data** — only enabled when there are no posts or after confirm), _Storage usage_ meter (`navigator.storage.estimate()` when available else computed bytes of all `vpss:*` keys).
 
 ---
 
 ## 9. Scheduler Engine Specification (`src/lib/scheduler.ts` & `src/stores/useSchedulerStore.ts`)
 
 ### 9.1 Constants & Cross-Tab Leadership
-* `LEASE_KEY = 'vpss:scheduler-lease'`, `LEASE_MS = 10_000`, `TICK_MS = 5_000`.
-* Primary leader lease: `{ tabId: string, expiresAt: number }` stored in `localStorage`.
-* A tab only ticks publishing if it acquires/renews the lease (`expiresAt < now` or `tabId === self`). Releases lease on `beforeunload`.
+
+- `LEASE_KEY = 'vpss:scheduler-lease'`, `LEASE_MS = 10_000`, `TICK_MS = 5_000`.
+- Primary leader lease: `{ tabId: string, expiresAt: number }` stored in `localStorage`.
+- A tab only ticks publishing if it acquires/renews the lease (`expiresAt < now` or `tabId === self`). Releases lease on `beforeunload`.
 
 ### 9.2 Execution Loop & Simulation
+
 1. **Tick (`useSchedulerStore.tick`):**
    - Check leader lease; if not leader, exit.
    - Read fresh posts via `postsStore.replaceFromStorage()`.

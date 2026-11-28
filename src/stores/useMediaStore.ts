@@ -133,7 +133,10 @@ export const useMediaStore = defineStore('media', () => {
         return
       }
       if (reason === 'unavailable') return
-      ui.toast({ tone: 'warn', message: 'Could not save to this browser. Your changes may be lost.' })
+      ui.toast({
+        tone: 'warn',
+        message: 'Could not save to this browser. Your changes may be lost.',
+      })
     },
   }
 

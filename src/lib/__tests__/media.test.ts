@@ -24,7 +24,11 @@ function makeFile(name: string, type: string, size: number): File {
 }
 
 interface FakeEncoder {
-  (source: { width: number; height: number }, drawable: CanvasImageSource, options?: EncodeOptions): Promise<EncodedImage>
+  (
+    source: { width: number; height: number },
+    drawable: CanvasImageSource,
+    options?: EncodeOptions,
+  ): Promise<EncodedImage>
   /** Every invocation, in order, so the quality/dimension ladder can be asserted. */
   calls: EncodeOptions[]
 }

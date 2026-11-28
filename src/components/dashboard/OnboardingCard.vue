@@ -53,12 +53,7 @@ function loadDemoData(): void {
 </script>
 
 <template>
-  <BaseCard
-    v-if="visible"
-    padding="lg"
-    class="flex flex-col gap-4"
-    data-testid="onboarding-card"
-  >
+  <BaseCard v-if="visible" padding="lg" class="flex flex-col gap-4" data-testid="onboarding-card">
     <div class="flex items-start gap-3">
       <span
         class="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"

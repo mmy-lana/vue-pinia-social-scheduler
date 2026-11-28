@@ -47,7 +47,24 @@ export default tseslint.config(
       // `ariaLabel` is declared as a prop, so the template must use the camelCase
       // spelling for the type checker to see it as the prop rather than an attr.
       'vue/attribute-hyphenation': ['warn', 'always', { ignore: ['ariaLabel'] }],
-      'vue/attributes-order': ['warn', { order: ['DEFINITION', 'LIST_RENDERING', 'CONDITIONALS', 'RENDER_MODIFIERS', 'GLOBAL', 'UNIQUE', 'TWO_WAY_BINDING', 'OTHER_DIRECTIVES', 'OTHER_ATTR', 'EVENTS', 'CONTENT'] }],
+      'vue/attributes-order': [
+        'warn',
+        {
+          order: [
+            'DEFINITION',
+            'LIST_RENDERING',
+            'CONDITIONALS',
+            'RENDER_MODIFIERS',
+            'GLOBAL',
+            'UNIQUE',
+            'TWO_WAY_BINDING',
+            'OTHER_DIRECTIVES',
+            'OTHER_ATTR',
+            'EVENTS',
+            'CONTENT',
+          ],
+        },
+      ],
       // Formatting is owned exclusively by Prettier; these two stylistic rules
       // fight its line-collapsing and would fight each developer forever.
       'vue/max-attributes-per-line': 'off',

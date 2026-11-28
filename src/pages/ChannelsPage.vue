@@ -37,7 +37,8 @@ const disconnected = computed(() => accounts.accounts.length - connected.value)
 function scheduledCountFor(account: SocialAccount): number {
   return posts.posts.filter(
     (post) =>
-      post.accountId === account.id && (post.status === 'scheduled' || post.status === 'publishing'),
+      post.accountId === account.id &&
+      (post.status === 'scheduled' || post.status === 'publishing'),
   ).length
 }
 
@@ -138,7 +139,9 @@ function onRename(account: SocialAccount, displayName: string): void {
       <div>
         <h2 class="text-base font-bold text-ink">Channels</h2>
         <p class="text-sm text-ink-muted" data-testid="channels-summary">
-          {{ connected }} connected<span v-if="disconnected > 0"> · {{ disconnected }} disconnected</span>
+          {{ connected }} connected<span v-if="disconnected > 0">
+            · {{ disconnected }} disconnected</span
+          >
         </p>
       </div>
       <BaseButton

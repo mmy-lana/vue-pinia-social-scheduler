@@ -133,7 +133,10 @@ function exportData(): void {
     settings: settings.settings,
     activity: activity.entries,
   }
-  downloadTextFile(`scheduler-export-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(bundle, null, 2))
+  downloadTextFile(
+    `scheduler-export-${new Date().toISOString().slice(0, 10)}.json`,
+    JSON.stringify(bundle, null, 2),
+  )
   ui.toast({ tone: 'ok', message: 'Export downloaded' })
 }
 
@@ -353,8 +356,8 @@ async function resetEverything(): Promise<void> {
             :label="`${formatBytes(usageBytes)} used`"
           />
           <p class="text-sm text-ink-muted" data-testid="settings-storage-usage">
-            {{ formatBytes(usageBytes) }} of about {{ formatBytes(USAGE_BUDGET) }} used by this
-            app in LocalStorage.
+            {{ formatBytes(usageBytes) }} of about {{ formatBytes(USAGE_BUDGET) }} used by this app
+            in LocalStorage.
           </p>
         </div>
       </BaseCard>
@@ -381,11 +384,17 @@ async function resetEverything(): Promise<void> {
             Import JSON
           </BaseButton>
 
+          <!--
+            The real file picker: visually hidden but focusable, so it needs an
+            accessible name of its own (A11Y-001) even though the button above
+            is its visible trigger.
+          -->
           <input
             ref="fileInput"
             type="file"
             accept="application/json,.json"
             class="sr-only"
+            aria-label="Import JSON data file"
             data-testid="settings-import-input"
             @change="onImportFile"
           />
@@ -406,14 +415,24 @@ async function resetEverything(): Promise<void> {
           data-testid="settings-import-preview"
         >
           <p class="text-sm text-ink">
-            Found <span class="font-semibold">{{ previewSummary }}</span>. Importing replaces
-            everything currently in the app.
+            Found <span class="font-semibold">{{ previewSummary }}</span
+            >. Importing replaces everything currently in the app.
           </p>
           <div class="mt-2 flex gap-2">
-            <BaseButton variant="primary" size="sm" data-testid="settings-import-confirm" @click="applyImport">
+            <BaseButton
+              variant="primary"
+              size="sm"
+              data-testid="settings-import-confirm"
+              @click="applyImport"
+            >
               Replace all
             </BaseButton>
-            <BaseButton variant="ghost" size="sm" data-testid="settings-import-cancel" @click="cancelImport">
+            <BaseButton
+              variant="ghost"
+              size="sm"
+              data-testid="settings-import-cancel"
+              @click="cancelImport"
+            >
               Cancel
             </BaseButton>
           </div>

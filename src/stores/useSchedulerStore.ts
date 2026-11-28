@@ -139,10 +139,7 @@ export const useSchedulerStore = defineStore('scheduler', () => {
       failedCount.value += 1
       if (failed.ok && outcome.code === 'RATE_LIMITED' && failed.value.attempts < MAX_ATTEMPTS) {
         const delay = nextRetryDelayMs(failed.value.attempts)
-        posts.scheduleRetry(
-          post.id,
-          new Date(Date.now() + delay).toISOString(),
-        )
+        posts.scheduleRetry(post.id, new Date(Date.now() + delay).toISOString())
       }
     } finally {
       inFlight.value = inFlight.value.filter((id) => id !== postId)

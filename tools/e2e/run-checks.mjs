@@ -87,13 +87,17 @@ function makeContext(page) {
     },
     assertEqual(actual, expected, message) {
       if (actual !== expected) {
-        throw new Error(`${message} — expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`)
+        throw new Error(
+          `${message} — expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`,
+        )
       }
     },
     async assertText(selector, needle, message) {
       const value = await page.text(selector)
       if (!value || !value.includes(needle)) {
-        throw new Error(`${message} — "${needle}" not found in ${selector} (got: ${value ?? 'null'})`)
+        throw new Error(
+          `${message} — "${needle}" not found in ${selector} (got: ${value ?? 'null'})`,
+        )
       }
     },
     async assertVisible(selector, message) {
@@ -132,7 +136,11 @@ check('boot', async (ctx) => {
   await ctx.assertVisible('[data-testid="app-shell"]', 'app shell should mount')
   await ctx.assertVisible('[data-testid="sidebar-nav"]', 'desktop should show the sidebar')
   await ctx.assertText('[data-testid="top-bar-title"]', 'Timeline', 'top bar should name the page')
-  await ctx.assertText('[data-testid="top-bar-engine"]', 'Engine', 'the scheduler state should be visible')
+  await ctx.assertText(
+    '[data-testid="top-bar-engine"]',
+    'Engine',
+    'the scheduler state should be visible',
+  )
   await ctx.shot('01-boot-desktop')
 })
 
@@ -151,7 +159,11 @@ check('routes', async (ctx) => {
     await ctx.assertText('[data-testid="top-bar-title"]', title, `${route} should show "${title}"`)
   }
   await ctx.goto('/does-not-exist')
-  await ctx.assertText('[data-testid="top-bar-title"]', 'Page not found', 'unknown routes render the not-found page')
+  await ctx.assertText(
+    '[data-testid="top-bar-title"]',
+    'Page not found',
+    'unknown routes render the not-found page',
+  )
   await ctx.assertVisible('[data-testid="not-found-timeline"]', 'not-found offers a way back')
   await ctx.shot('02-routes')
 })
@@ -260,7 +272,10 @@ check('composer', async (ctx) => {
     (await ctx.count('[data-testid="post-card"]')) > 0,
     'a scheduled post appears on the timeline',
   )
-  await ctx.assertVisible('[data-testid="post-card"] [data-testid="post-status-badge"]', 'the card shows a status')
+  await ctx.assertVisible(
+    '[data-testid="post-card"] [data-testid="post-status-badge"]',
+    'the card shows a status',
+  )
   await ctx.shot('06-composer-scheduled')
 })
 
@@ -281,7 +296,10 @@ check('validation', async (ctx) => {
   // An empty submit must be refused, and must say why.
   await ctx.goto('/dashboard')
   await ctx.click('[data-testid="dashboard-create"]')
-  await ctx.assertVisible('[data-testid="composer-form"]', 'the composer opens as a full-screen sheet')
+  await ctx.assertVisible(
+    '[data-testid="composer-form"]',
+    'the composer opens as a full-screen sheet',
+  )
   await ctx.click('[data-testid="composer-submit"]')
   await ctx.assertVisible(
     '[data-testid="composer-editor"] [data-testid="base-textarea-error"]',
@@ -314,7 +332,11 @@ check('calendar', async (ctx) => {
   const after = await ctx.text('[data-testid="calendar-title"]')
   ctx.assert(before !== after, 'the next period changes the title')
   await ctx.click('[data-testid="calendar-today"]')
-  ctx.assertEqual(await ctx.text('[data-testid="calendar-title"]'), before, 'Today returns to the start')
+  ctx.assertEqual(
+    await ctx.text('[data-testid="calendar-title"]'),
+    before,
+    'Today returns to the start',
+  )
 
   await ctx.shot('08-calendar-month')
 })
@@ -559,8 +581,16 @@ check('sidebar', async (ctx) => {
   await ctx.goto('/dashboard')
 
   await ctx.assertVisible('[data-testid="sidebar-brand"]', 'the sidebar shows its branding header')
-  await ctx.assertText('[data-testid="sidebar-brand"]', 'Social Scheduler', 'the app title is shown')
-  await ctx.assertText('[data-testid="sidebar-brand"]', 'Local-First', 'the local-first badge is shown')
+  await ctx.assertText(
+    '[data-testid="sidebar-brand"]',
+    'Social Scheduler',
+    'the app title is shown',
+  )
+  await ctx.assertText(
+    '[data-testid="sidebar-brand"]',
+    'Local-First',
+    'the local-first badge is shown',
+  )
 
   // The reported defect: scrolling the page took the top of the sidebar with
   // it, hiding Timeline. The column must stay pinned and fully on screen.
@@ -580,7 +610,15 @@ check('sidebar', async (ctx) => {
   ctx.assert(timeline.visible, `Timeline stays on screen after scrolling (top ${timeline.top})`)
 
   // Every destination must remain reachable without a hover-only affordance.
-  for (const name of ['dashboard', 'calendar', 'queue', 'library', 'channels', 'settings', 'guide']) {
+  for (const name of [
+    'dashboard',
+    'calendar',
+    'queue',
+    'library',
+    'channels',
+    'settings',
+    'guide',
+  ]) {
     await ctx.assertVisible(`[data-testid="sidebar-nav-${name}"]`, `the sidebar exposes ${name}`)
   }
 
@@ -646,7 +684,11 @@ async function main() {
       try {
         await fn(ctx)
         const problems = page.problems()
-        const noise = [...problems.consoleErrors, ...problems.pageErrors, ...problems.failedRequests]
+        const noise = [
+          ...problems.consoleErrors,
+          ...problems.pageErrors,
+          ...problems.failedRequests,
+        ]
         if (noise.length > 0) {
           throw new Error(`browser reported errors:\n    ${noise.slice(0, 5).join('\n    ')}`)
         }
@@ -656,7 +698,9 @@ async function main() {
         hardFailure = true
         const message = error instanceof Error ? error.message : String(error)
         results.push({ name, ok: false, ms: Date.now() - started, message })
-        console.log(`  \u2717 ${name} (${Date.now() - started}ms)\n      ${message.split('\n').join('\n      ')}`)
+        console.log(
+          `  \u2717 ${name} (${Date.now() - started}ms)\n      ${message.split('\n').join('\n      ')}`,
+        )
         await page.screenshot(`fail-${name}`).catch(() => {})
       } finally {
         page.clearProblems()

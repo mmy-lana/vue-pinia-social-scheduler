@@ -3,11 +3,7 @@ import { defineStore } from 'pinia'
 import { SocialAccountSchema, parseArray } from '@/lib/schemas'
 import { hueFromString, newId } from '@/lib/utils'
 import { isPlatformId } from '@/lib/platforms'
-import {
-  isHandleTaken,
-  validateDisplayName,
-  validateHandle,
-} from '@/lib/validation'
+import { isHandleTaken, validateDisplayName, validateHandle } from '@/lib/validation'
 import { useSlotsStore } from '@/stores/useSlotsStore'
 import { useMediaStore } from '@/stores/useMediaStore'
 import { useActivityStore } from '@/stores/useActivityStore'
@@ -109,7 +105,11 @@ export const useAccountsStore = defineStore('accounts', () => {
   function setConnected(id: string, isConnected: boolean): Result<SocialAccount, string> {
     const account = get(id)
     if (!account) return { ok: false, error: 'That channel no longer exists.' }
-    const next: SocialAccount = { ...account, connected: isConnected, updatedAt: new Date().toISOString() }
+    const next: SocialAccount = {
+      ...account,
+      connected: isConnected,
+      updatedAt: new Date().toISOString(),
+    }
     accounts.value = accounts.value.map((item) => (item.id === id ? next : item))
     return { ok: true, value: next }
   }
@@ -138,7 +138,13 @@ export const useAccountsStore = defineStore('accounts', () => {
     activityStore.removeManyForPosts(new Set(posts.map((post) => post.id)))
     activityStore.log('deleted', `Removed @${account.handle}`, null)
 
-    const snapshot: AccountRemovalSnapshot = { account, posts, slots, media, activity: removedActivity }
+    const snapshot: AccountRemovalSnapshot = {
+      account,
+      posts,
+      slots,
+      media,
+      activity: removedActivity,
+    }
     useUiStore().rememberAccountRemoval(snapshot, posts.length, account.handle)
     return snapshot
   }

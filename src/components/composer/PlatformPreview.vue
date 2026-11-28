@@ -39,7 +39,8 @@ watch(
 )
 
 const active = computed<SocialAccount | null>(
-  () => props.accounts.find((account) => account.id === activeId.value) ?? props.accounts[0] ?? null,
+  () =>
+    props.accounts.find((account) => account.id === activeId.value) ?? props.accounts[0] ?? null,
 )
 
 const meta = computed(() => (active.value ? PLATFORMS[active.value.platform] : null))
@@ -183,8 +184,7 @@ function select(id: string): void {
         class="mt-3 rounded-control bg-danger/10 px-3 py-2 text-sm text-danger"
         data-testid="platform-preview-media-over"
       >
-        {{ platformLabel(active.platform) }} allows at most
-        {{ pluralize(meta.maxMedia, 'image') }}.
+        {{ platformLabel(active.platform) }} allows at most {{ pluralize(meta.maxMedia, 'image') }}.
       </p>
     </div>
 

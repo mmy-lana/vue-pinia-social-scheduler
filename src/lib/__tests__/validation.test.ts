@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   canTransition,
+  countPostLength,
   effectiveMediaCap,
   firstErrorField,
   hasErrors,
@@ -11,6 +12,7 @@ import {
   validateHandle,
   validateSlotAddition,
   validateSlotTime,
+  weightedLengthX,
   type ComposerValidationInput,
 } from '@/lib/validation'
 import { makeAccount, makeSlot } from '@/lib/__tests__/fixtures'
@@ -19,9 +21,7 @@ import type { SocialAccount } from '@/types'
 const NOW = new Date('2026-10-01T02:00:00.000Z')
 const SOON = '2026-10-01T02:30:00.000Z'
 
-function composerInput(
-  overrides: Partial<ComposerValidationInput> = {},
-): ComposerValidationInput {
+function composerInput(overrides: Partial<ComposerValidationInput> = {}): ComposerValidationInput {
   return {
     content: 'Ship the queue.',
     accounts: [makeAccount()],
@@ -59,7 +59,9 @@ describe('composer validation', () => {
     expect(validateComposer(composerInput({ accounts: [] })).accounts).toBe(
       'Select at least one channel.',
     )
-    expect(validateComposer(composerInput({ accounts: [], mode: 'draft' })).accounts).toBeUndefined()
+    expect(
+      validateComposer(composerInput({ accounts: [], mode: 'draft' })).accounts,
+    ).toBeUndefined()
   })
 
   it('rejects a disconnected channel', () => {
@@ -74,7 +76,8 @@ describe('composer validation', () => {
       'Write something or add media.',
     )
     expect(
-      validateComposer(composerInput({ content: '', mediaCount: 1, mediaIds: ['media-1'] })).content,
+      validateComposer(composerInput({ content: '', mediaCount: 1, mediaIds: ['media-1'] }))
+        .content,
     ).toBeUndefined()
   })
 
@@ -90,8 +93,44 @@ describe('composer validation', () => {
     )
   })
 
+  it('measures X with twitter-text weighted length (CJK = 2, URL = 23)', () => {
+    expect(weightedLengthX('abc')).toBe(3)
+    // Hand-computed: 漢 (U+6F22) is outside the weight-1 ranges → 150 × 2 = 300.
+    expect(weightedLengthX('漢'.repeat(150))).toBe(300)
+    // Hand-computed: 4 ('see ') + 23 (fixed URL weight) + 4 (' now') = 31.
+    expect(weightedLengthX('see https://example.com/a/very/long/path?q=1 now')).toBe(31)
+    // Hand-computed: one astral emoji code point weighs 2, not its 2 UTF-16 units.
+    expect(weightedLengthX('😀😀')).toBe(4)
+  })
+
+  it('leaves non-X channels on raw counting', () => {
+    expect(countPostLength('漢漢', 'x')).toBe(4)
+    expect(countPostLength('漢漢', 'linkedin')).toBe(2)
+  })
+
+  it('rejects CJK posts for X that raw counting would have let through', () => {
+    // 150 CJK = 300 weighted > 280; raw UTF-16 length is only 150.
+    const errors = validateComposer(composerInput({ content: '漢'.repeat(150) }))
+    expect(errors.content).toBe('Too long for X (300/280).')
+  })
+
+  it('weights each URL as 23 for X regardless of its real length', () => {
+    // Hand-computed: 255 + 1 (space) + 23 = 279 ≤ 280 → passes,
+    // although the raw text is 316 UTF-16 units long.
+    const urlPost = `${'a'.repeat(255)} https://example.com/${'y'.repeat(40)}`
+    expect(urlPost.length).toBe(316)
+    expect(validateComposer(composerInput({ content: urlPost })).content).toBeUndefined()
+    // Hand-computed: 258 + 1 + 23 = 282 > 280 → rejected.
+    const tooLong = `${'a'.repeat(258)} https://example.com/${'y'.repeat(40)}`
+    expect(validateComposer(composerInput({ content: tooLong })).content).toBe(
+      'Too long for X (282/280).',
+    )
+  })
+
   it('caps media across channels', () => {
-    const errors = validateComposer(composerInput({ mediaCount: 5, mediaIds: ['a', 'b', 'c', 'd', 'e'] }))
+    const errors = validateComposer(
+      composerInput({ mediaCount: 5, mediaIds: ['a', 'b', 'c', 'd', 'e'] }),
+    )
     expect(errors.media).toBe('Too many media for the selected channels (max 4).')
   })
 
@@ -124,9 +163,9 @@ describe('composer validation', () => {
     expect(validateComposer(composerInput({ scheduledAtIso: null })).schedule).toBe(
       'Pick a date and time.',
     )
-    expect(
-      validateComposer(composerInput({ scheduledAtIso: 'not-a-date' })).schedule,
-    ).toBe('Invalid date or time.')
+    expect(validateComposer(composerInput({ scheduledAtIso: 'not-a-date' })).schedule).toBe(
+      'Invalid date or time.',
+    )
     expect(
       validateComposer(composerInput({ scheduledAtIso: '2028-10-01T02:00:00.000Z' })).schedule,
     ).toBe('Scheduling is limited to 1 year ahead.')
@@ -142,7 +181,10 @@ describe('composer validation', () => {
   })
 
   it('blocks queue mode when a selected channel has no posting times', () => {
-    const accounts = [makeAccount({ id: 'a1', handle: 'alpha' }), makeAccount({ id: 'a2', platform: 'linkedin', handle: 'beta' })]
+    const accounts = [
+      makeAccount({ id: 'a1', handle: 'alpha' }),
+      makeAccount({ id: 'a2', platform: 'linkedin', handle: 'beta' }),
+    ]
     const errors = validateComposer(
       composerInput({ mode: 'queue', accounts, hasSlotsFor: (id) => id === 'a1' }),
     )
@@ -171,9 +213,7 @@ describe('field validators', () => {
   it('validates display names', () => {
     expect(validateDisplayName('Lana')).toBeNull()
     expect(validateDisplayName('  ')).toBe('Enter a display name.')
-    expect(validateDisplayName('n'.repeat(41))).toBe(
-      'Keep the display name under 40 characters.',
-    )
+    expect(validateDisplayName('n'.repeat(41))).toBe('Keep the display name under 40 characters.')
   })
 
   it('enforces handle uniqueness per platform, case-insensitively', () => {

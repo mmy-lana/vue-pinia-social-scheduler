@@ -19,9 +19,11 @@ describe('StatCard', () => {
   })
 
   it('accepts a string value verbatim', () => {
-    expect(mountCard({ label: 'Engagement', value: '1.2K' }).get('[data-testid="stat-card-value"]').text()).toBe(
-      '1.2K',
-    )
+    expect(
+      mountCard({ label: 'Engagement', value: '1.2K' })
+        .get('[data-testid="stat-card-value"]')
+        .text(),
+    ).toBe('1.2K')
   })
 
   it('omits the caption, delta and icon when they are not provided', () => {

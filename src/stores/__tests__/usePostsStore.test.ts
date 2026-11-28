@@ -239,7 +239,9 @@ describe('usePostsStore — create', () => {
     })
     expect(result.ok).toBe(true)
     if (!result.ok) return
-    expect(Date.now() - new Date(result.value.posts[0]?.scheduledAt ?? 0).getTime()).toBeLessThan(5_000)
+    expect(Date.now() - new Date(result.value.posts[0]?.scheduledAt ?? 0).getTime()).toBeLessThan(
+      5_000,
+    )
     expect(tick).toHaveBeenCalled()
   })
 })
@@ -296,7 +298,11 @@ describe('usePostsStore — mutate', () => {
     const posts = usePostsStore()
     const target = new Date(Date.now() + 5 * 60 * 60_000).toISOString()
     posts.update(postId, { status: 'failed' })
-    posts.markFailed(postId, { code: 'RATE_LIMITED', message: 'Slow down', at: new Date().toISOString() })
+    posts.markFailed(postId, {
+      code: 'RATE_LIMITED',
+      message: 'Slow down',
+      at: new Date().toISOString(),
+    })
 
     const ok = posts.reschedule(postId, target)
     expect(ok.ok).toBe(true)
@@ -355,7 +361,11 @@ describe('usePostsStore — mutate', () => {
 
   it('retries a failed post a few seconds out', () => {
     const posts = usePostsStore()
-    posts.markFailed(postId, { code: 'RATE_LIMITED', message: 'Slow down', at: new Date().toISOString() })
+    posts.markFailed(postId, {
+      code: 'RATE_LIMITED',
+      message: 'Slow down',
+      at: new Date().toISOString(),
+    })
     const result = posts.retry(postId)
     expect(result.ok).toBe(true)
     expect(posts.get(postId)?.status).toBe('scheduled')
@@ -412,17 +422,19 @@ describe('usePostsStore — derived views', () => {
   it('collects referenced media ids for garbage collection', () => {
     const account = addAccount('alpha')
     const now = new Date().toISOString()
-    useMediaStore().replaceAll(['media-1', 'media-2'].map((id) => ({
-      id,
-      name: `${id}.jpg`,
-      mime: 'image/jpeg' as const,
-      width: 10,
-      height: 10,
-      bytes: 100,
-      dataUrl: 'data:image/jpeg;base64,AAAA',
-      createdAt: now,
-      updatedAt: now,
-    })))
+    useMediaStore().replaceAll(
+      ['media-1', 'media-2'].map((id) => ({
+        id,
+        name: `${id}.jpg`,
+        mime: 'image/jpeg' as const,
+        width: 10,
+        height: 10,
+        bytes: 100,
+        dataUrl: 'data:image/jpeg;base64,AAAA',
+        createdAt: now,
+        updatedAt: now,
+      })),
+    )
     const posts = usePostsStore()
     const created = posts.createGroup({
       content: 'With media',

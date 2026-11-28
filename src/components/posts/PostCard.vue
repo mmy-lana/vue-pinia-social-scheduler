@@ -92,9 +92,7 @@ const accentStyle = computed<CSSProperties>(() => ({
 }))
 
 const displayName = computed<string>(() => account.value?.displayName ?? 'Deleted channel')
-const handle = computed<string>(() =>
-  account.value ? `@${account.value.handle}` : '@unknown',
-)
+const handle = computed<string>(() => (account.value ? `@${account.value.handle}` : '@unknown'))
 const timestamp = computed(() => postTimestamp(props.post, now.value))
 
 const isLongContent = computed<boolean>(() => props.post.content.length > CLAMP_CHARS)
@@ -126,10 +124,7 @@ function onMenuAction(postId: string, action: PostActionId): void {
   >
     <header
       :class="
-        cx(
-          'flex gap-3',
-          props.compact ? 'items-center px-4 py-3' : 'items-start px-4 pt-4 pb-0',
-        )
+        cx('flex gap-3', props.compact ? 'items-center px-4 py-3' : 'items-start px-4 pt-4 pb-0')
       "
       data-testid="post-card-header"
     >
@@ -215,11 +210,7 @@ function onMenuAction(postId: string, action: PostActionId): void {
       </div>
     </template>
 
-    <p
-      v-else
-      class="clamp-1 px-4 pb-1 text-sm text-ink-muted"
-      data-testid="post-content"
-    >
+    <p v-else class="clamp-1 px-4 pb-1 text-sm text-ink-muted" data-testid="post-content">
       {{ props.post.content }}
     </p>
 
@@ -251,13 +242,7 @@ function onMenuAction(postId: string, action: PostActionId): void {
         >
           {{ primary.label }}
         </BaseButton>
-        <BaseButton
-          v-else
-          variant="secondary"
-          size="sm"
-          loading
-          data-testid="post-primary-action"
-        >
+        <BaseButton v-else variant="secondary" size="sm" loading data-testid="post-primary-action">
           Publishing…
         </BaseButton>
 

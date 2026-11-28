@@ -110,11 +110,7 @@ export function computeNextSlot(
 }
 
 /** The next `limit` queue-assigned posts for one account, soonest first. */
-export function upcomingQueuePosts(
-  posts: readonly Post[],
-  accountId: string,
-  limit = 10,
-): Post[] {
+export function upcomingQueuePosts(posts: readonly Post[], accountId: string, limit = 10): Post[] {
   return posts
     .filter(
       (post) =>
@@ -130,7 +126,6 @@ export function upcomingQueuePosts(
 export function pendingCountForAccount(posts: readonly Post[], accountId: string): number {
   return posts.filter(
     (post) =>
-      post.accountId === accountId &&
-      (post.status === 'scheduled' || post.status === 'publishing'),
+      post.accountId === accountId && (post.status === 'scheduled' || post.status === 'publishing'),
   ).length
 }

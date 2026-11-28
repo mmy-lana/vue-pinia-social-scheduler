@@ -56,10 +56,7 @@ const showPicker = computed<boolean>(() => props.showViewPicker ?? !isMobile.val
 </script>
 
 <template>
-  <div
-    class="flex flex-wrap items-center gap-2"
-    data-testid="calendar-toolbar"
-  >
+  <div class="flex flex-wrap items-center gap-2" data-testid="calendar-toolbar">
     <div class="flex items-center gap-1">
       <BaseIconButton
         label="Previous period"
@@ -85,12 +82,7 @@ const showPicker = computed<boolean>(() => props.showViewPicker ?? !isMobile.val
       {{ title }}
     </h2>
 
-    <BaseButton
-      variant="secondary"
-      size="sm"
-      data-testid="calendar-today"
-      @click="emit('today')"
-    >
+    <BaseButton variant="secondary" size="sm" data-testid="calendar-today" @click="emit('today')">
       Today
     </BaseButton>
 

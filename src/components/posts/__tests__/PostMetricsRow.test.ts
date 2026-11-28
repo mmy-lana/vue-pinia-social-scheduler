@@ -32,9 +32,7 @@ describe('PostMetricsRow', () => {
     expect(items).toHaveLength(5)
     expect(items.map((item) => item.attributes('data-metric'))).toEqual([...ORDER])
 
-    const values = wrapper
-      .findAll('[data-testid="post-metric-value"]')
-      .map((node) => node.text())
+    const values = wrapper.findAll('[data-testid="post-metric-value"]').map((node) => node.text())
     expect(values).toEqual([
       formatCompactNumber(METRICS.impressions),
       formatCompactNumber(METRICS.likes),

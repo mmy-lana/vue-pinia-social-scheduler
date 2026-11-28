@@ -23,7 +23,13 @@ function account(overrides: Partial<SocialAccount> & { id: string }): SocialAcco
 }
 
 const ACCOUNTS: SocialAccount[] = [
-  account({ id: 'acc-x', displayName: 'Ada Lovelace', handle: 'ada', platform: 'x', avatarHue: 210 }),
+  account({
+    id: 'acc-x',
+    displayName: 'Ada Lovelace',
+    handle: 'ada',
+    platform: 'x',
+    avatarHue: 210,
+  }),
   account({
     id: 'acc-linkedin',
     displayName: 'Grace Hopper',

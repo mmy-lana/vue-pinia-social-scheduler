@@ -34,7 +34,9 @@ const activeName = computed<string | null>(() => {
   return typeof name === 'string' ? name : null
 })
 
-const disconnected = computed(() => accounts.accounts.filter((account) => !account.connected).length)
+const disconnected = computed(
+  () => accounts.accounts.filter((account) => !account.connected).length,
+)
 const failedCount = computed(() => posts.failed.length)
 
 async function go(to: string): Promise<void> {
@@ -109,9 +111,7 @@ function openGuide(): void {
           @click="go('/channels')"
         >
           <TriangleAlert class="size-5 shrink-0" aria-hidden="true" />
-          <span>
-            {{ disconnected }} {{ pluralize(disconnected, 'channel') }} disconnected
-          </span>
+          <span> {{ disconnected }} {{ pluralize(disconnected, 'channel') }} disconnected </span>
         </button>
 
         <button

@@ -39,7 +39,8 @@ const props = withDefaults(
 )
 
 const media = useMediaStore()
-const { uploading, completed, errors, upload, clearErrors, maxAssets, atCapacity } = useMediaUpload()
+const { uploading, completed, errors, upload, clearErrors, maxAssets, atCapacity } =
+  useMediaUpload()
 
 const inputRef = ref<HTMLInputElement | null>(null)
 const dragDepth = ref(0)

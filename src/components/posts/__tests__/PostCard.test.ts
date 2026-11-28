@@ -220,9 +220,7 @@ describe('PostCard', () => {
       const wrapper = mountCard(makePost({ status }))
       const pills = wrapper.findAll('[data-testid="post-status-badge"]')
       expect(pills.length).toBeGreaterThan(0)
-      expect(pills[0]?.get('[data-testid="base-badge"]').classes()).toContain(
-        TONE_CLASS[status],
-      )
+      expect(pills[0]?.get('[data-testid="base-badge"]').classes()).toContain(TONE_CLASS[status])
       expect(wrapper.get('[data-testid="post-card"]').attributes('data-status')).toBe(status)
       wrapper.unmount()
     }

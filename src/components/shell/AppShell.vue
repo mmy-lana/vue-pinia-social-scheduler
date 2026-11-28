@@ -48,7 +48,9 @@ const routeError = ref<string | null>(null)
  */
 function describe(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error)
-  if (/dynamically imported module|Importing a module script failed|Failed to fetch/i.test(message)) {
+  if (
+    /dynamically imported module|Importing a module script failed|Failed to fetch/i.test(message)
+  ) {
     return 'A page could not be downloaded. Check your connection and try again.'
   }
   return 'This page failed to load.'
@@ -127,10 +129,6 @@ function onGuideOpen(): void {
 
     <MoreSheet />
     <ComposerSheet />
-    <AppGuideModal
-      :open="ui.guideOpen"
-      @update:open="ui.closeGuide()"
-      @close="ui.closeGuide()"
-    />
+    <AppGuideModal :open="ui.guideOpen" @update:open="ui.closeGuide()" @close="ui.closeGuide()" />
   </div>
 </template>

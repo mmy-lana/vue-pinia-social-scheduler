@@ -19,9 +19,7 @@ const TONE_CLASS: Record<PostStatus, string> = {
  * `FilePen`), and a pinned name turns a cosmetic upstream rename into a red test.
  */
 function iconKey(status: PostStatus): string {
-  const classes = mountBadge(status)
-    .get('[data-testid="base-badge-icon"]')
-    .classes()
+  const classes = mountBadge(status).get('[data-testid="base-badge-icon"]').classes()
   return classes.find((name) => name.startsWith('lucide-') && !name.endsWith('-icon')) ?? ''
 }
 
@@ -33,13 +31,7 @@ const LABEL: Record<PostStatus, string> = {
   failed: 'Failed',
 }
 
-const STATUSES: readonly PostStatus[] = [
-  'draft',
-  'scheduled',
-  'publishing',
-  'published',
-  'failed',
-]
+const STATUSES: readonly PostStatus[] = ['draft', 'scheduled', 'publishing', 'published', 'failed']
 
 function mountBadge(status: PostStatus, extra: Record<string, unknown> = {}) {
   return mount(PostStatusBadge, { props: { status, ...extra } })

@@ -39,7 +39,9 @@ const hasPosts = props.groups.some((group) => group.posts.length > 0)
         :data-selected="selectedKey === group.key ? 'true' : 'false'"
         :aria-label="group.label"
         class="flex flex-col gap-2"
-        :class="selectedKey === group.key ? 'rounded-card bg-brand-50/50 p-2 dark:bg-brand-500/5' : ''"
+        :class="
+          selectedKey === group.key ? 'rounded-card bg-brand-50/50 p-2 dark:bg-brand-500/5' : ''
+        "
         data-testid="calendar-agenda-group"
       >
         <div class="flex items-center gap-2">
@@ -114,8 +116,6 @@ const hasPosts = props.groups.some((group) => group.posts.length > 0)
       </template>
     </BaseEmptyState>
 
-    <p class="text-xs text-ink-muted">
-      {{ pluralize(groups.length, 'day') }} in view
-    </p>
+    <p class="text-xs text-ink-muted">{{ pluralize(groups.length, 'day') }} in view</p>
   </div>
 </template>

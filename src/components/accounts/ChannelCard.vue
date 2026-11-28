@@ -10,6 +10,11 @@
  * A disconnected channel dims its identity block and the platform glyph so the
  * reason it cannot post is visible at a glance, while its actions stay at full
  * contrast and remain reachable.
+ *
+ * Every channel in this app is a local simulation — there is no real platform
+ * connection behind "Connected" — so each card carries a persistent "Demo"
+ * marker (visible pill + sr-only wording) next to the status, keeping simulated
+ * account states from reading as real ones (CONTENT-001).
  */
 import { computed, nextTick, ref } from 'vue'
 import { Check, Pencil, PlugZap, Trash2, Unplug } from 'lucide-vue-next'
@@ -132,15 +137,31 @@ function onToggleConnection(): void {
         <p class="truncate text-sm text-ink-muted">
           <span data-testid="channel-card-handle">@{{ props.account.handle }}</span>
           <span aria-hidden="true"> · </span>
-          <span data-testid="channel-card-platform">{{ platformLabel(props.account.platform) }}</span>
+          <span data-testid="channel-card-platform">{{
+            platformLabel(props.account.platform)
+          }}</span>
         </p>
       </div>
 
-      <span class="shrink-0" data-testid="channel-card-status">
-        <BaseBadge :tone="isConnected ? 'ok' : 'warn'">
-          {{ isConnected ? 'Connected' : 'Disconnected' }}
-        </BaseBadge>
-      </span>
+      <div class="flex shrink-0 flex-col items-end gap-1">
+        <span data-testid="channel-card-status">
+          <BaseBadge :tone="isConnected ? 'ok' : 'warn'">
+            {{ isConnected ? 'Connected' : 'Disconnected' }}
+          </BaseBadge>
+        </span>
+        <!--
+          Disclosure (CONTENT-001): the connection state above is simulated —
+          the pill says so visibly and the sr-only text spells it out.
+        -->
+        <span data-testid="channel-card-demo">
+          <BaseBadge tone="neutral" title="Simulated channel">
+            Demo
+            <span class="sr-only">
+              channel — simulated connection, not linked to a real platform account
+            </span>
+          </BaseBadge>
+        </span>
+      </div>
     </div>
 
     <div

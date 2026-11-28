@@ -257,7 +257,11 @@ export function deepClone<T>(value: T): T {
  * Randomness (injectable everywhere it drives behavior)
  * ------------------------------------------------------------------ */
 
-export function randomInt(minInclusive: number, maxInclusive: number, random = Math.random): number {
+export function randomInt(
+  minInclusive: number,
+  maxInclusive: number,
+  random = Math.random,
+): number {
   const span = maxInclusive - minInclusive + 1
   return minInclusive + Math.floor(random() * span)
 }
@@ -311,7 +315,11 @@ export function blobToDataUrl(blob: Blob): Promise<string> {
   return readAsDataUrl(blob)
 }
 
-export function downloadTextFile(fileName: string, contents: string, mime = 'application/json'): void {
+export function downloadTextFile(
+  fileName: string,
+  contents: string,
+  mime = 'application/json',
+): void {
   const blob = new Blob([contents], { type: `${mime};charset=utf-8` })
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
@@ -332,5 +340,7 @@ export type ClassValue = string | number | false | null | undefined
 
 /** Minimal class-name joiner; no dependency needed. */
 export function cx(...values: ClassValue[]): string {
-  return values.filter((value): value is string => typeof value === 'string' && value.length > 0).join(' ')
+  return values
+    .filter((value): value is string => typeof value === 'string' && value.length > 0)
+    .join(' ')
 }

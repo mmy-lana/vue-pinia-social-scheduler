@@ -103,11 +103,7 @@ function stamp(iso: ISODateString): { createdAt: ISODateString; updatedAt: ISODa
   return { createdAt: iso, updatedAt: iso }
 }
 
-export function buildDemoData(
-  now: Date,
-  tz: string,
-  seed = 20_260_402,
-): DemoData {
+export function buildDemoData(now: Date, tz: string, seed = 20_260_402): DemoData {
   const random = seededRandom(seed).next
   const nowIso = now.toISOString()
   const today = dayKeyOf(now, tz)
@@ -168,8 +164,7 @@ export function buildDemoData(
 
       const dayOffset = 1 + (index % 6)
       const time = DEFAULT_SLOT_PATTERN[(index * 3) % DEFAULT_SLOT_PATTERN.length]?.time ?? '09:00'
-      const scheduledAt =
-        mode === 'draft' ? null : firstSlotIso(platform, dayOffset, time)
+      const scheduledAt = mode === 'draft' ? null : firstSlotIso(platform, dayOffset, time)
       const createdAt = new Date(now.getTime() - (index + 1) * 3_600_000).toISOString()
       const publishedAt = mode === 'published' ? firstSlotIso(platform, -1, time) : null
       const id = newId()

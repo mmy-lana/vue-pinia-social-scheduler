@@ -163,7 +163,10 @@ describe('composer defaults', () => {
 
   it('rolls past midnight when the current hour is nearly over', () => {
     const lateEvening = new Date('2026-10-01T15:30:00.000Z') // 22:30 in Jakarta
-    expect(defaultScheduleParts(lateEvening, JAKARTA)).toEqual({ date: '2026-10-02', time: '00:00' })
+    expect(defaultScheduleParts(lateEvening, JAKARTA)).toEqual({
+      date: '2026-10-02',
+      time: '00:00',
+    })
   })
 })
 

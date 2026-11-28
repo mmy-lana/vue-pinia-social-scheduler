@@ -149,8 +149,7 @@ describe('MediaGrid', () => {
     const wrapper = mountGrid(['m1', 'm2', 'm3'])
     await wrapper.findAll('[data-testid="media-item"]')[0]?.trigger('click')
 
-    const counter = (): string =>
-      wrapper.get('[data-testid="media-lightbox-counter"]').text()
+    const counter = (): string => wrapper.get('[data-testid="media-lightbox-counter"]').text()
 
     expect(counter()).toBe('1 of 3')
 

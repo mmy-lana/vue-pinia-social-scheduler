@@ -51,7 +51,11 @@ function onAction(postId: string, action: PostActionId): void {
     :title="title"
     side="bottom"
     data-testid="post-preview-sheet"
-    @update:open="(value) => { if (!value) emit('close') }"
+    @update:open="
+      (value) => {
+        if (!value) emit('close')
+      }
+    "
   >
     <div v-if="post" data-testid="post-preview-sheet">
       <PostCard :post="post" @action="onAction" />
@@ -63,7 +67,11 @@ function onAction(postId: string, action: PostActionId): void {
     :open="open"
     :title="title"
     size="lg"
-    @update:open="(value) => { if (!value) emit('close') }"
+    @update:open="
+      (value) => {
+        if (!value) emit('close')
+      }
+    "
   >
     <div v-if="post" data-testid="post-preview-sheet">
       <PostCard :post="post" @action="onAction" />

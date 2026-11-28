@@ -1,9 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createTestPinia } from '@/stores/__tests__/testPinia'
-import {
-  flushPersistence,
-  unregisterStorePersistence,
-} from '@/stores/persistencePlugin'
+import { flushPersistence, unregisterStorePersistence } from '@/stores/persistencePlugin'
 import { useAccountsStore } from '@/stores/useAccountsStore'
 import { usePostsStore } from '@/stores/usePostsStore'
 import { useSettingsStore } from '@/stores/useSettingsStore'

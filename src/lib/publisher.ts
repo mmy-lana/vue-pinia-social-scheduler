@@ -14,9 +14,7 @@ export const LATENCY_MAX_MS = 1_500
 /** Probability of a `RATE_LIMITED` failure while "Simulate failures" is on. */
 export const FAILURE_RATE = 0.25
 
-export type PublishDecision =
-  | { ok: true }
-  | { ok: false; code: FailureCode; message: string }
+export type PublishDecision = { ok: true } | { ok: false; code: FailureCode; message: string }
 
 export interface PublishInput {
   /** `null` when the account was removed while the post was queued. */

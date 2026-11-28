@@ -66,7 +66,10 @@ const queueRows = computed(() =>
       id: account.id,
       handle: account.handle,
       displayName: account.displayName,
-      when: iso === null ? 'No free slot in the next 60 days' : formatDateTimeWithZone(iso, settings.tz, settings.is24h),
+      when:
+        iso === null
+          ? 'No free slot in the next 60 days'
+          : formatDateTimeWithZone(iso, settings.tz, settings.is24h),
       missing: iso === null,
     }
   }),
@@ -146,7 +149,10 @@ const zoneLabel = computed<string>(() => timeZoneLabel(settings.tz))
           class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 rounded-control bg-surface-muted px-3 py-2 text-sm"
         >
           <span class="font-medium text-ink">@{{ row.handle }}</span>
-          <span :class="row.missing ? 'text-danger' : 'text-ink-muted'" data-testid="queue-preview-when">
+          <span
+            :class="row.missing ? 'text-danger' : 'text-ink-muted'"
+            data-testid="queue-preview-when"
+          >
             {{ row.when }}
           </span>
         </li>

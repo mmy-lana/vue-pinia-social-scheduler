@@ -66,6 +66,50 @@ export function requiresMedia(platforms: readonly PlatformId[]): boolean {
   return platforms.some((platform) => PLATFORMS[platform].requiresMedia)
 }
 
+/**
+ * X counts characters with twitter-text v3 weighted-length rules, not UTF-16
+ * units: every code point is worth 1 or 2 weighted units and every URL is
+ * shortened to a fixed 23. Ranges per twitter-text `config/v3.json`
+ * (https://github.com/twitter/twitter-text): code points in [0, 0x10FF],
+ * [0x2000, 0x200D], [0x2010, 0x201F] and [0x2032, 0x2037] weigh 1; everything
+ * else (CJK, emoji, …) weighs 2. Counting is per code point, so multi-code
+ * point emoji ZWJ sequences cost more than real X's 2 — accepted divergence.
+ */
+const X_WEIGHT_ONE_RANGES: ReadonlyArray<readonly [number, number]> = [
+  [0x0000, 0x10ff],
+  [0x2000, 0x200d],
+  [0x2010, 0x201f],
+  [0x2032, 0x2037],
+]
+
+/** Every URL counts as 23 weighted units on X (t.co shortening). */
+export const X_URL_WEIGHTED_LENGTH = 23
+
+const URL_PATTERN = /(?:https?:\/\/|www\.)[^\s]+/gi
+
+/** Weighted length of `text` under X's counting rules. */
+export function weightedLengthX(text: string): number {
+  const urlCount = text.match(URL_PATTERN)?.length ?? 0
+  let total = urlCount * X_URL_WEIGHTED_LENGTH
+  const withoutUrls = text.replace(URL_PATTERN, '')
+  for (const char of withoutUrls) {
+    const codePoint = char.codePointAt(0) ?? 0
+    const isWeightOne = X_WEIGHT_ONE_RANGES.some(
+      ([start, end]) => codePoint >= start && codePoint <= end,
+    )
+    total += isWeightOne ? 1 : 2
+  }
+  return total
+}
+
+/**
+ * The character count a platform's limit is measured in: X uses weighted
+ * length, every other platform counts raw UTF-16 units (unchanged behavior).
+ */
+export function countPostLength(text: string, platform: PlatformId | undefined): number {
+  return platform === 'x' ? weightedLengthX(text) : text.length
+}
+
 export function validateHandle(value: string): string | null {
   const handle = value.trim().replace(/^@+/, '')
   if (handle.length === 0) return 'Enter a handle.'
@@ -170,10 +214,13 @@ export function validateComposer(input: ComposerValidationInput): FieldErrors {
   if (text.length === 0 && input.mediaCount === 0) {
     errors.content = 'Write something or add media.'
   }
-  if (limit && text.length > limit.limit) {
-    errors.content = `Too long for ${PLATFORMS[limit.by].label} (${formatCharLimit(
-      text.length,
-    )}/${formatCharLimit(limit.limit)}).`
+  if (limit) {
+    const used = countPostLength(text, limit.by)
+    if (used > limit.limit) {
+      errors.content = `Too long for ${PLATFORMS[limit.by].label} (${formatCharLimit(
+        used,
+      )}/${formatCharLimit(limit.limit)}).`
+    }
   }
   if (input.mediaCount > mediaCap) {
     errors.media = `Too many media for the selected channels (max ${mediaCap}).`

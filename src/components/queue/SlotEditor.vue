@@ -144,12 +144,7 @@ async function clearAll(): Promise<void> {
           <BaseButton variant="ghost" size="sm" data-testid="slot-editor-copy" @click="copyToAll">
             Copy to all
           </BaseButton>
-          <BaseButton
-            variant="ghost"
-            size="sm"
-            data-testid="slot-editor-clear"
-            @click="clearAll"
-          >
+          <BaseButton variant="ghost" size="sm" data-testid="slot-editor-clear" @click="clearAll">
             Clear all
           </BaseButton>
         </div>

@@ -105,7 +105,11 @@ function dotsFor(posts: Post[]): { color: string; key: string }[] {
           :class="
             cx(
               'flex size-6 items-center justify-center rounded-full text-xs font-semibold tabular-nums',
-              cell.isToday ? 'bg-brand-600 text-white' : cell.inMonth ? 'text-ink' : 'text-ink-muted',
+              cell.isToday
+                ? 'bg-brand-600 text-white'
+                : cell.inMonth
+                  ? 'text-ink'
+                  : 'text-ink-muted',
             )
           "
         >

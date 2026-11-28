@@ -2,8 +2,14 @@
   "name": "vue-pinia-social-scheduler",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
+    "preinstall": "node -e \"const ua=process.env.npm_config_user_agent||'';if(!ua.startsWith('pnpm/')){console.error('This repository strictly enforces pnpm as its package manager (see the packageManager field). Use: corepack enable && pnpm install');process.exit(1)}\"",
     "dev": "vite",
     "build": "pnpm run typecheck && vite build",
     "preview": "vite preview",
@@ -17,33 +23,33 @@
     "verify": "pnpm run typecheck && pnpm run lint && pnpm run test && vite build"
   },
   "dependencies": {
-    "@date-fns/tz": "latest",
-    "@fontsource-variable/inter": "latest",
-    "@vueuse/core": "latest",
-    "date-fns": "latest",
-    "lucide-vue-next": "latest",
-    "pinia": "latest",
-    "vue": "latest",
-    "vue-router": "latest",
-    "zod": "latest"
+    "@date-fns/tz": "^1.5.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@vueuse/core": "^15.0.0",
+    "date-fns": "^4.4.0",
+    "lucide-vue-next": "^1.0.0",
+    "pinia": "^4.0.3",
+    "vue": "^3.5.43",
+    "vue-router": "^5.3.1",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@tailwindcss/vite": "latest",
-    "@types/node": "latest",
-    "@vitejs/plugin-vue": "latest",
-    "@vue/test-utils": "latest",
-    "eslint": "latest",
-    "eslint-plugin-vue": "latest",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.6.3",
+    "@vitejs/plugin-vue": "^6.0.9",
+    "@vue/test-utils": "^2.5.1",
+    "eslint": "^10.11.0",
+    "eslint-plugin-vue": "^10.11.1",
     "globals": "^17.13.0",
-    "happy-dom": "latest",
-    "prettier": "latest",
-    "tailwindcss": "latest",
+    "happy-dom": "^20.14.5",
+    "prettier": "^3.9.9",
+    "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "typescript-eslint": "latest",
-    "vite": "latest",
-    "vitest": "latest",
+    "typescript-eslint": "^8.71.0",
+    "vite": "^8.3.3",
+    "vitest": "^5.0.3",
     "vue-eslint-parser": "^10.4.1",
-    "vue-tsc": "latest"
+    "vue-tsc": "^3.3.11"
   }
 }

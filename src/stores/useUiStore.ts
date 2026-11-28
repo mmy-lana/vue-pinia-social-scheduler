@@ -74,9 +74,7 @@ export const useUiStore = defineStore('ui', () => {
 
   function toast(input: ToastInput): string {
     const action: ToastAction | null =
-      input.actionLabel && input.onAction
-        ? { label: input.actionLabel, run: input.onAction }
-        : null
+      input.actionLabel && input.onAction ? { label: input.actionLabel, run: input.onAction } : null
     const entry: Toast = {
       id: newId(),
       tone: input.tone ?? 'neutral',
@@ -102,7 +100,11 @@ export const useUiStore = defineStore('ui', () => {
     run?.()
   }
 
-  function rememberAccountRemoval(snapshot: AccountRemovalSnapshot, postCount: number, handle: string): void {
+  function rememberAccountRemoval(
+    snapshot: AccountRemovalSnapshot,
+    postCount: number,
+    handle: string,
+  ): void {
     accountSnapshot.value = snapshot
     toast({
       tone: 'neutral',

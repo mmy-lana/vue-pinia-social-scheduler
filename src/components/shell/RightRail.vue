@@ -37,7 +37,9 @@ const recent = computed(() =>
     data-testid="right-rail"
   >
     <section>
-      <h2 class="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-muted uppercase">
+      <h2
+        class="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-muted uppercase"
+      >
         <CalendarClock class="size-4 text-ink-muted" aria-hidden="true" />
         Next up
       </h2>
@@ -45,7 +47,9 @@ const recent = computed(() =>
     </section>
 
     <section>
-      <h2 class="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-muted uppercase">
+      <h2
+        class="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-muted uppercase"
+      >
         <BarChart2 class="size-4 text-ink-muted" aria-hidden="true" />
         Overview
       </h2>
@@ -68,12 +72,18 @@ const recent = computed(() =>
     </section>
 
     <section>
-      <h2 class="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-muted uppercase">
+      <h2
+        class="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wider text-ink-muted uppercase"
+      >
         <Activity class="size-4 text-ink-muted" aria-hidden="true" />
         Recent activity
       </h2>
       <BaseCard padding="sm">
-        <ul v-if="recent.length > 0" class="flex flex-col gap-2.5" data-testid="right-rail-activity">
+        <ul
+          v-if="recent.length > 0"
+          class="flex flex-col gap-2.5"
+          data-testid="right-rail-activity"
+        >
           <li v-for="entry in recent" :key="entry.id" class="flex items-start gap-2 text-sm">
             <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-500" aria-hidden="true" />
             <span class="min-w-0 flex-1 text-ink">{{ entry.message }}</span>

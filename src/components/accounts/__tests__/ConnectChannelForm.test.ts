@@ -49,9 +49,11 @@ describe('ConnectChannelForm', () => {
     expect(select.element.options[select.element.selectedIndex]?.textContent?.trim()).toBe(
       platformLabel('linkedin'),
     )
-    expect(wrapper.get('[data-field="platform"] [data-testid="platform-icon"]').attributes('data-platform')).toBe(
-      'linkedin',
-    )
+    expect(
+      wrapper
+        .get('[data-field="platform"] [data-testid="platform-icon"]')
+        .attributes('data-platform'),
+    ).toBe('linkedin')
   })
 
   it('renders nothing while closed and resets when it reopens', async () => {
@@ -67,7 +69,9 @@ describe('ConnectChannelForm', () => {
     await closed.setProps({ open: false })
     await closed.setProps({ open: true })
     expect((closed.get('[data-field="handle"] input').element as HTMLInputElement).value).toBe('')
-    expect((closed.get('[data-field="displayName"] input').element as HTMLInputElement).value).toBe('')
+    expect((closed.get('[data-field="displayName"] input').element as HTMLInputElement).value).toBe(
+      '',
+    )
   })
 
   it('shows the handle format hint and the @ prefix', () => {
@@ -76,9 +80,9 @@ describe('ConnectChannelForm', () => {
     expect(wrapper.get('[data-field="handle"] [data-testid="base-input-hint"]').text()).toBe(
       '2–30 letters, numbers, dots or underscores',
     )
-    expect(wrapper.get('[data-field="handle"] [data-testid="base-input"]').attributes('placeholder')).toBe(
-      'lanabuilds',
-    )
+    expect(
+      wrapper.get('[data-field="handle"] [data-testid="base-input"]').attributes('placeholder'),
+    ).toBe('lanabuilds')
     expect(wrapper.find('[data-field="handle"] svg').exists()).toBe(true)
   })
 
@@ -101,9 +105,9 @@ describe('ConnectChannelForm', () => {
     await submit(wrapper)
 
     expect(wrapper.emitted('submit')).toBeUndefined()
-    expect(
-      wrapper.get('[data-field="displayName"] [data-testid="base-input-error"]').text(),
-    ).toBe('Enter a display name.')
+    expect(wrapper.get('[data-field="displayName"] [data-testid="base-input-error"]').text()).toBe(
+      'Enter a display name.',
+    )
   })
 
   it('warns live about a handle that is already connected and blocks the submit', async () => {
@@ -176,7 +180,9 @@ describe('ConnectChannelForm', () => {
     expect(submitButton.attributes('disabled')).toBeDefined()
     expect(wrapper.find('[data-testid="base-button-spinner"]').exists()).toBe(true)
     expect(
-      wrapper.get('[data-testid="connect-channel-submit"] [data-testid="base-button-label"]').text(),
+      wrapper
+        .get('[data-testid="connect-channel-submit"] [data-testid="base-button-label"]')
+        .text(),
     ).toBe('Connect channel')
   })
 })

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { PLATFORMS, PLATFORM_IDS, formatCharLimit, isPlatformId, platformsOf } from '@/lib/platforms'
+import {
+  PLATFORMS,
+  PLATFORM_IDS,
+  formatCharLimit,
+  isPlatformId,
+  platformsOf,
+} from '@/lib/platforms'
 import { buildDemoData, seededRandom } from '@/lib/seed'
 import { PostSchema, QueueSlotSchema, SocialAccountSchema } from '@/lib/schemas'
 import { minuteKey } from '@/lib/queue'
@@ -143,7 +149,9 @@ describe('demo data', () => {
     const nextWeek = buildDemoData(new Date(NOW.getTime() + 7 * 86_400_000), JAKARTA)
     const firstScheduled = nextWeek.posts.find((post) => post.status === 'scheduled')
     expect(firstScheduled).toBeDefined()
-    const key = firstScheduled?.scheduledAt ? dayKeyOf(new Date(firstScheduled.scheduledAt), JAKARTA) : ''
+    const key = firstScheduled?.scheduledAt
+      ? dayKeyOf(new Date(firstScheduled.scheduledAt), JAKARTA)
+      : ''
     expect(key).not.toBe(dayKeyOf(NOW, JAKARTA))
   })
 })

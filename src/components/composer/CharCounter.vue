@@ -50,9 +50,7 @@ const remaining = computed(() => props.limit - props.used)
 
 const headline = computed(() => {
   const amount = Math.abs(remaining.value)
-  return remaining.value > 0
-    ? `${formatInteger(amount)} left`
-    : `${formatInteger(amount)} over`
+  return remaining.value > 0 ? `${formatInteger(amount)} left` : `${formatInteger(amount)} over`
 })
 
 const toneTextClass = computed(() =>
@@ -67,13 +65,19 @@ const limitedByLabel = computed(() =>
   props.limitedBy ? `Limited by ${platformLabel(props.limitedBy)}` : '',
 )
 
+/**
+ * X binds its limit to twitter-text weighted length (CJK/emoji count double,
+ * URLs count 23), so the announcement must not call those plain "characters".
+ */
+const countUnit = computed(() => (props.limitedBy === 'x' ? 'weighted characters' : 'characters'))
+
 const statusLabel = computed(
   () =>
-    `${props.name}: ${formatInteger(props.used)} of ${formatInteger(props.limit)} characters used. ${headline.value}.`,
+    `${props.name}: ${formatInteger(props.used)} of ${formatInteger(props.limit)} ${countUnit.value} used. ${headline.value}.`,
 )
 
 const ringLabel = computed(
-  () => `${formatInteger(props.used)} of ${formatInteger(props.limit)} characters used`,
+  () => `${formatInteger(props.used)} of ${formatInteger(props.limit)} ${countUnit.value} used`,
 )
 </script>
 

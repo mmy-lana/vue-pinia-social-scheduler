@@ -18,7 +18,8 @@ if (typeof globalThis.matchMedia !== 'function') {
       removeEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) =>
         listeners.delete(listener),
       addListener: (listener: (event: MediaQueryListEvent) => void) => listeners.add(listener),
-      removeListener: (listener: (event: MediaQueryListEvent) => void) => listeners.delete(listener),
+      removeListener: (listener: (event: MediaQueryListEvent) => void) =>
+        listeners.delete(listener),
       dispatchEvent: () => false,
     } as unknown as MediaQueryList
   }) as typeof globalThis.matchMedia

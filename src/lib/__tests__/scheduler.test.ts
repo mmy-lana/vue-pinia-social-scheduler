@@ -100,16 +100,20 @@ describe('due post selection', () => {
     expect(nextRetryDelayMs(2)).toBe(120_000)
     expect(nextRetryDelayMs(3)).toBe(240_000)
     expect(nextRetryDelayMs(9)).toBe(900_000)
-    expect(canRetryAutomatically(makePost({ status: 'failed', attempts: MAX_ATTEMPTS - 1 }))).toBe(true)
-    expect(canRetryAutomatically(makePost({ status: 'failed', attempts: MAX_ATTEMPTS }))).toBe(false)
+    expect(canRetryAutomatically(makePost({ status: 'failed', attempts: MAX_ATTEMPTS - 1 }))).toBe(
+      true,
+    )
+    expect(canRetryAutomatically(makePost({ status: 'failed', attempts: MAX_ATTEMPTS }))).toBe(
+      false,
+    )
     expect(autoRetryInstant(makePost({ attempts: 2 }), NOW)).toBe('2026-10-07T01:02:00.000Z')
   })
 
   it('only reschedules posts that still have a time', () => {
     expect(isReschedulable(makePost({ status: 'scheduled' }))).toBe(true)
-    expect(isReschedulable(makePost({ status: 'draft', scheduledAt: '2026-10-09T00:00:00.000Z' }))).toBe(
-      true,
-    )
+    expect(
+      isReschedulable(makePost({ status: 'draft', scheduledAt: '2026-10-09T00:00:00.000Z' })),
+    ).toBe(true)
     expect(isReschedulable(makePost({ status: 'published' }))).toBe(false)
     expect(isReschedulable(makePost({ status: 'draft', scheduledAt: null }))).toBe(false)
   })

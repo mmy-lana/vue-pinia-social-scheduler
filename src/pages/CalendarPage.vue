@@ -53,8 +53,7 @@ const title = computed<string>(() => {
 
 /** Dragging is a pointer enhancement, off wherever touch scrolling would fight it. */
 const drag = useDragReschedule({
-  isEnabled: () =>
-    !isMobile.value && (grid.view.value === 'month' || grid.view.value === 'week'),
+  isEnabled: () => !isMobile.value && (grid.view.value === 'month' || grid.view.value === 'week'),
   resolveIso: (post, targetKey) => {
     if (post.scheduledAt === null) return null
     const { time } = utcIsoToZonedParts(post.scheduledAt, settings.tz)
@@ -156,9 +155,7 @@ onBeforeUnmount(() => drag.cancel())
 
     <p class="mt-3 text-xs text-ink-muted" data-testid="calendar-drag-hint">
       <span v-if="isMobile">Tap a post to open it, or a day to add one.</span>
-      <span v-else>
-        Drag a post onto another day to move it, or use Reschedule in its menu.
-      </span>
+      <span v-else> Drag a post onto another day to move it, or use Reschedule in its menu. </span>
     </p>
 
     <PostPreviewSheet

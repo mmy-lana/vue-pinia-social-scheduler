@@ -228,12 +228,15 @@ const matrixRows = computed<MatrixRow[]>(() => [
     title="Guide & Manual"
     size="xl"
     data-testid="app-guide-modal"
-    @update:open="(value) => { if (!value) close() }"
+    @update:open="
+      (value) => {
+        if (!value) close()
+      }
+    "
   >
     <div class="flex flex-col gap-4" data-testid="app-guide">
       <p class="text-sm text-ink-muted">
-        What this app is, why it cannot log in to your accounts, and what it
-        can post to.
+        What this app is, why it cannot log in to your accounts, and what it can post to.
       </p>
 
       <BaseTabs
@@ -247,18 +250,32 @@ const matrixRows = computed<MatrixRow[]>(() => [
       <section v-show="active === 'start'" data-testid="app-guide-panel-start">
         <h3 class="mb-2 text-sm font-semibold text-ink">What this is</h3>
         <p class="mb-4 text-sm text-ink-muted">
-          A single-user, offline planner for social posts. You write and schedule
-          content here; it runs entirely in your browser and keeps everything on
-          this device. There is no account, no server and no subscription.
+          A single-user, offline planner for social posts. You write and schedule content here; it
+          runs entirely in your browser and keeps everything on this device. There is no account, no
+          server and no subscription.
         </p>
 
         <h3 class="mb-2 text-sm font-semibold text-ink">Your first five minutes</h3>
         <ol class="mb-4 flex list-decimal flex-col gap-2 ps-5 text-sm text-ink-muted">
-          <li>Open <strong class="text-ink">Channels</strong> and connect the accounts you post from.</li>
-          <li>Open <strong class="text-ink">Queue</strong> and set weekly posting times, or accept the defaults.</li>
-          <li>Use <strong class="text-ink">New post</strong> in the header, pick your channels, and choose now, a time, a queue slot or a draft.</li>
-          <li>Review it on the <strong class="text-ink">Timeline</strong>, or shape the month on the <strong class="text-ink">Calendar</strong>.</li>
-          <li>Use <strong class="text-ink">Load demo data</strong> in Settings at any point to explore with realistic content.</li>
+          <li>
+            Open <strong class="text-ink">Channels</strong> and connect the accounts you post from.
+          </li>
+          <li>
+            Open <strong class="text-ink">Queue</strong> and set weekly posting times, or accept the
+            defaults.
+          </li>
+          <li>
+            Use <strong class="text-ink">New post</strong> in the header, pick your channels, and
+            choose now, a time, a queue slot or a draft.
+          </li>
+          <li>
+            Review it on the <strong class="text-ink">Timeline</strong>, or shape the month on the
+            <strong class="text-ink">Calendar</strong>.
+          </li>
+          <li>
+            Use <strong class="text-ink">Load demo data</strong> in Settings at any point to explore
+            with realistic content.
+          </li>
         </ol>
 
         <h3 class="mb-2 text-sm font-semibold text-ink">Every view</h3>
@@ -294,9 +311,8 @@ const matrixRows = computed<MatrixRow[]>(() => [
         >
           <ShieldCheck class="mt-0.5 size-5 shrink-0 text-ok" aria-hidden="true" />
           <p class="text-sm text-ink">
-            This app has no backend. It cannot be hacked, because there is no
-            server holding your data, and it cannot get an account banned,
-            because it never holds a credential for one.
+            This app has no backend. It cannot be hacked, because there is no server holding your
+            data, and it cannot get an account banned, because it never holds a credential for one.
           </p>
         </div>
 
@@ -304,50 +320,51 @@ const matrixRows = computed<MatrixRow[]>(() => [
         <p class="mb-4 text-sm text-ink-muted">
           Everything is written to this browser's
           <code class="rounded-control bg-surface-muted px-1 font-mono text-xs">localStorage</code>
-          under the <code class="rounded-control bg-surface-muted px-1 font-mono text-xs">vpss:</code>
-          namespace. It never leaves the device. Clearing site data or using a
-          different browser starts you fresh, which is also why Export exists.
+          under the
+          <code class="rounded-control bg-surface-muted px-1 font-mono text-xs">vpss:</code>
+          namespace. It never leaves the device. Clearing site data or using a different browser
+          starts you fresh, which is also why Export exists.
         </p>
 
         <ul class="mb-4 flex flex-col gap-2">
           <li class="flex gap-2 text-sm text-ink-muted">
             <HardDrive class="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-            No passwords, tokens or session cookies are requested, because there is nothing to sign in to.
+            No passwords, tokens or session cookies are requested, because there is nothing to sign
+            in to.
           </li>
           <li class="flex gap-2 text-sm text-ink-muted">
             <Layers class="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-            No analytics, no telemetry, no third-party requests. The only network traffic is loading this app itself.
+            No analytics, no telemetry, no third-party requests. The only network traffic is loading
+            this app itself.
           </li>
           <li class="flex gap-2 text-sm text-ink-muted">
             <ShieldCheck class="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-            Import validates every record with a schema and drops anything malformed rather than trusting it.
+            Import validates every record with a schema and drops anything malformed rather than
+            trusting it.
           </li>
         </ul>
 
         <h3 class="mb-2 text-sm font-semibold text-ink">Your data is portable</h3>
         <p class="text-sm text-ink-muted">
-          Settings, Export JSON writes a complete backup to a file you keep.
-          Import JSON restores one after validating it and showing you what is
-          inside. Reset everything clears the namespace for good.
+          Settings, Export JSON writes a complete backup to a file you keep. Import JSON restores
+          one after validating it and showing you what is inside. Reset everything clears the
+          namespace for good.
         </p>
       </section>
 
       <!-- Tab 3 -->
       <section v-show="active === 'platforms'" data-testid="app-guide-panel-platforms">
-        <h3 class="mb-2 text-sm font-semibold text-ink">
-          Why publishing is simulated here
-        </h3>
+        <h3 class="mb-2 text-sm font-semibold text-ink">Why publishing is simulated here</h3>
         <p class="mb-4 text-sm text-ink-muted">
-          Every major platform requires an OAuth 2.0 authorization-code exchange
-          that involves a client secret. A web page cannot keep a secret: anyone
-          who opens developer tools can read it, so the platform treats it as
-          public. The exchange therefore has to happen on a server that holds
-          the secret and never sends it to the browser. This app is that page and
-          nothing else, so it cannot complete the exchange.
+          Every major platform requires an OAuth 2.0 authorization-code exchange that involves a
+          client secret. A web page cannot keep a secret: anyone who opens developer tools can read
+          it, so the platform treats it as public. The exchange therefore has to happen on a server
+          that holds the secret and never sends it to the browser. This app is that page and nothing
+          else, so it cannot complete the exchange.
         </p>
         <p class="mb-4 text-sm text-ink-muted">
-          The same applies to cross-origin rules. Token and publishing endpoints
-          do not send the headers a browser needs, so a direct
+          The same applies to cross-origin rules. Token and publishing endpoints do not send the
+          headers a browser needs, so a direct
           <code class="rounded-control bg-surface-muted px-1 font-mono text-xs">fetch</code>
           from this page is blocked regardless of credentials.
         </p>
@@ -367,11 +384,10 @@ const matrixRows = computed<MatrixRow[]>(() => [
         </div>
 
         <p class="text-sm text-ink-muted">
-          In the meantime the scheduler runs the full lifecycle locally:
-          scheduling, due-time detection, the publishing window, failure codes
-          and retries. Everything above that line behaves exactly as it would
-          against a real endpoint, so swapping in a backend is a change to one
-          module rather than a rewrite.
+          In the meantime the scheduler runs the full lifecycle locally: scheduling, due-time
+          detection, the publishing window, failure codes and retries. Everything above that line
+          behaves exactly as it would against a real endpoint, so swapping in a backend is a change
+          to one module rather than a rewrite.
         </p>
       </section>
 
@@ -381,8 +397,7 @@ const matrixRows = computed<MatrixRow[]>(() => [
         <div class="mb-4 overflow-x-auto">
           <table class="w-full min-w-lg border-collapse text-sm" data-testid="app-guide-matrix">
             <caption class="sr-only">
-              Platform support: character limits, media limits and whether a
-              platform is included.
+              Platform support: character limits, media limits and whether a platform is included.
             </caption>
             <thead>
               <tr class="border-b border-line text-left">
@@ -422,8 +437,8 @@ const matrixRows = computed<MatrixRow[]>(() => [
           </table>
         </div>
         <p class="text-sm text-ink-muted">
-          Limits shown are the ones this app enforces while you write, so a post
-          is rejected here rather than after a real publish attempt.
+          Limits shown are the ones this app enforces while you write, so a post is rejected here
+          rather than after a real publish attempt.
         </p>
       </section>
     </div>

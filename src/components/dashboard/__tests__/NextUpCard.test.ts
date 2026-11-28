@@ -46,7 +46,9 @@ describe('NextUpCard', () => {
   })
 
   it('ticks the seconds into the countdown', async () => {
-    const card = mountCard({ post: makePost({ scheduledAt: at(2 * 3_600_000 + 14 * 60_000 + 3_000) }) })
+    const card = mountCard({
+      post: makePost({ scheduledAt: at(2 * 3_600_000 + 14 * 60_000 + 3_000) }),
+    })
 
     expect(card.get('[data-testid="next-up-countdown"]').text()).toBe('in 2h 14m 03s')
 
@@ -108,7 +110,9 @@ describe('NextUpCard', () => {
   })
 
   it('formats the instant with the settings timezone and clock format', async () => {
-    const card = mountCard({ post: makePost({ accountId: 'acc-1', scheduledAt: at(2 * 3_600_000) }) })
+    const card = mountCard({
+      post: makePost({ accountId: 'acc-1', scheduledAt: at(2 * 3_600_000) }),
+    })
 
     const time = card.get('[data-testid="next-up-time"]')
     expect(time.text()).toBe('12:00')

@@ -53,7 +53,12 @@ const fullLabel = computed<string>(() => formatDayWithWeekday(props.dayKey, sett
     :data-today="isToday ? 'true' : 'false'"
     :data-drop-target="isDropTarget ? 'true' : 'false'"
     class="flex min-h-24 flex-col gap-1 border-e border-b border-line p-1 last:border-e-0"
-    :class="cx(inMonth ? 'bg-surface' : 'bg-surface-muted/40', isDropTarget && 'bg-brand-50 dark:bg-brand-500/10')"
+    :class="
+      cx(
+        inMonth ? 'bg-surface' : 'bg-surface-muted/40',
+        isDropTarget && 'bg-brand-50 dark:bg-brand-500/10',
+      )
+    "
     data-testid="calendar-day-cell"
   >
     <div class="flex items-center justify-between gap-1">
@@ -91,7 +96,9 @@ const fullLabel = computed<string>(() => formatDayWithWeekday(props.dayKey, sett
         data-testid="calendar-day-add"
         @click="emit('add', dayKey)"
       >
-        <span class="flex size-7 shrink-0 items-center justify-center rounded-full motion-safe:hover:bg-surface-muted">
+        <span
+          class="flex size-7 shrink-0 items-center justify-center rounded-full motion-safe:hover:bg-surface-muted"
+        >
           +
         </span>
       </button>

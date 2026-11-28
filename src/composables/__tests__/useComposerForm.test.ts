@@ -201,6 +201,19 @@ describe('useComposerForm — derived state', () => {
     expect(form.limit.value).toEqual({ limit: 280, by: 'x' })
   })
 
+  it('counts X content with twitter-text weighted length, not UTF-16 units', () => {
+    addAccount('x', 'xhandle')
+    const form = useComposerForm()
+    form.open()
+
+    // The lone channel is auto-selected on open, so the X rules are already binding.
+    expect(form.limit.value).toEqual({ limit: 280, by: 'x' })
+    // Hand-computed: 150 CJK code points × 2 = 300 weighted (raw length: 150).
+    form.setContent('漢'.repeat(150))
+    expect(form.used.value).toBe(300)
+    expect(form.remaining.value).toBe(-20)
+  })
+
   it('labels the submit button per mode and channel count', () => {
     const first = addAccount('x', 'one')
     const second = addAccount('linkedin', 'two')

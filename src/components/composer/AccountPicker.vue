@@ -78,7 +78,9 @@ function toggle(account: SocialAccount): void {
             'flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-control border px-3 py-2 text-left',
             'motion-safe:transition-colors motion-safe:duration-150 motion-safe:ease-snap',
             'focus-visible:ring-brand-500 focus-visible:ring-2',
-            isSelected(account.id) ? 'border-brand-500 bg-brand-50 text-ink' : 'border-line bg-surface text-ink',
+            isSelected(account.id)
+              ? 'border-brand-500 bg-brand-50 text-ink'
+              : 'border-line bg-surface text-ink',
             account.connected
               ? 'motion-safe:hover:bg-surface-muted motion-safe:active:bg-surface-muted'
               : 'cursor-not-allowed opacity-60',

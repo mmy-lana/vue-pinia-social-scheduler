@@ -28,7 +28,9 @@ describe('newId', () => {
     const ids = new Set(Array.from({ length: 200 }, () => newId()))
     expect(ids.size).toBe(200)
     for (const id of ids) {
-      expect(id).toMatch(/^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-4[0-9A-Fa-f]{3}-[89ABab][0-9A-Fa-f]{3}-[0-9A-Fa-f]{12}$/)
+      expect(id).toMatch(
+        /^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-4[0-9A-Fa-f]{3}-[89ABab][0-9A-Fa-f]{3}-[0-9A-Fa-f]{12}$/,
+      )
     }
   })
 

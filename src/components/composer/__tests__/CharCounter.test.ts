@@ -49,12 +49,12 @@ describe('CharCounter', () => {
   })
 
   it('counts down the characters that are still available', () => {
-    expect(mountCounter({ used: 238, limit: 280 }).get('[data-testid="char-counter-headline"]').text()).toBe(
-      '42 left',
-    )
-    expect(mountCounter({ used: 0, limit: 280 }).get('[data-testid="char-counter-headline"]').text()).toBe(
-      '280 left',
-    )
+    expect(
+      mountCounter({ used: 238, limit: 280 }).get('[data-testid="char-counter-headline"]').text(),
+    ).toBe('42 left')
+    expect(
+      mountCounter({ used: 0, limit: 280 }).get('[data-testid="char-counter-headline"]').text(),
+    ).toBe('280 left')
   })
 
   it('counts up once the text is longer than the limit', () => {
@@ -76,9 +76,11 @@ describe('CharCounter', () => {
   })
 
   it('names the channel that decided the limit', () => {
-    expect(mountCounter({ limitedBy: undefined }).find('[data-testid="char-counter-limited-by"]').exists()).toBe(
-      false,
-    )
+    expect(
+      mountCounter({ limitedBy: undefined })
+        .find('[data-testid="char-counter-limited-by"]')
+        .exists(),
+    ).toBe(false)
 
     const wrapper = mountCounter({ used: 30, limit: 30, limitedBy: 'x' satisfies PlatformId })
     const caption = wrapper.get('[data-testid="char-counter-limited-by"]')
@@ -86,7 +88,9 @@ describe('CharCounter', () => {
     expect(caption.text()).toBe('Limited by X')
 
     const linkedin = mountCounter({ limitedBy: 'linkedin' })
-    expect(linkedin.get('[data-testid="char-counter-limited-by"]').text()).toBe('Limited by LinkedIn')
+    expect(linkedin.get('[data-testid="char-counter-limited-by"]').text()).toBe(
+      'Limited by LinkedIn',
+    )
   })
 
   it('announces the used and limit pair in a polite status', () => {
@@ -97,5 +101,16 @@ describe('CharCounter', () => {
     expect(status.attributes('aria-label')).toBe(
       'Post content: 238 of 280 characters used. 42 left.',
     )
+  })
+
+  it('says "weighted characters" when X decides the count', () => {
+    const wrapper = mountCounter({ used: 300, limit: 280, limitedBy: 'x' satisfies PlatformId })
+
+    expect(wrapper.get(TESTID).attributes('aria-label')).toBe(
+      'Post content: 300 of 280 weighted characters used. 20 over.',
+    )
+
+    const linkedin = mountCounter({ used: 30, limit: 3000, limitedBy: 'linkedin' })
+    expect(linkedin.get(TESTID).attributes('aria-label')).toContain('30 of 3,000 characters used')
   })
 })

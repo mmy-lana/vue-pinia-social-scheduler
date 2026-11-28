@@ -2,11 +2,7 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { QueueSlotSchema, parseArray } from '@/lib/schemas'
 import { newId } from '@/lib/utils'
-import {
-  DEFAULT_SLOT_PATTERN,
-  countSlotsFor,
-  slotsForAccount,
-} from '@/lib/queue'
+import { DEFAULT_SLOT_PATTERN, countSlotsFor, slotsForAccount } from '@/lib/queue'
 import { validateSlotAddition } from '@/lib/validation'
 import { STORE_KEYS, type PersistApi } from '@/stores/persistencePlugin'
 import type { QueueSlot, Result, Weekday } from '@/types'
@@ -100,10 +96,7 @@ export const useSlotsStore = defineStore('slots', () => {
       }
     }
     const targets = new Set(targetAccountIds)
-    slots.value = [
-      ...slots.value.filter((slot) => !targets.has(slot.accountId)),
-      ...created,
-    ]
+    slots.value = [...slots.value.filter((slot) => !targets.has(slot.accountId)), ...created]
     return created
   }
 

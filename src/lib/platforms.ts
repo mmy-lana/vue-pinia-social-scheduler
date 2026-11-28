@@ -66,12 +66,7 @@ export const MAX_MEDIA_RAW_BYTES = 10 * 1024 * 1024
 /** Ceiling for one compressed asset produced by the media pipeline. */
 export const MAX_MEDIA_COMPRESSED_BYTES = 700 * 1024
 
-export const ALLOWED_MEDIA_MIMES = [
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/gif',
-] as const
+export const ALLOWED_MEDIA_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'] as const
 
 export function isPlatformId(value: unknown): value is PlatformId {
   return typeof value === 'string' && (PLATFORM_IDS as string[]).includes(value)

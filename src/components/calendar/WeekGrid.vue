@@ -81,11 +81,7 @@ onMounted(async () => {
 <template>
   <div class="flex flex-col" data-testid="calendar-week-grid">
     <div class="grid grid-cols-7 border-b border-line bg-surface-muted">
-      <div
-        v-for="column in columns"
-        :key="column.key"
-        class="px-1 py-2 text-center"
-      >
+      <div v-for="column in columns" :key="column.key" class="px-1 py-2 text-center">
         <p class="truncate text-xs font-semibold text-ink-muted">{{ column.label }}</p>
         <p
           class="text-sm font-bold text-ink tabular-nums"
@@ -131,11 +127,7 @@ onMounted(async () => {
             :style="{ top: `${item.top}px` }"
             @pointerdown="emit('drag-start', $event, item.post)"
           >
-            <CalendarPostChip
-              :post="item.post"
-              variant="column"
-              @open="emit('openPost', $event)"
-            />
+            <CalendarPostChip :post="item.post" variant="column" @open="emit('openPost', $event)" />
           </div>
 
           <button

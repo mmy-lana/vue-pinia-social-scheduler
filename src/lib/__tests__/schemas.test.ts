@@ -40,7 +40,9 @@ describe('record validation', () => {
   })
 
   it('rejects unknown platforms, handles and statuses', () => {
-    expect(SocialAccountSchema.safeParse(makeAccount({ platform: 'myspace' as never })).success).toBe(false)
+    expect(
+      SocialAccountSchema.safeParse(makeAccount({ platform: 'myspace' as never })).success,
+    ).toBe(false)
     expect(SocialAccountSchema.safeParse(makeAccount({ handle: 'a' })).success).toBe(false)
     expect(SocialAccountSchema.safeParse(makeAccount({ handle: 'has space' })).success).toBe(false)
     expect(PostSchema.safeParse(makePost({ status: 'pending' as never })).success).toBe(false)
@@ -54,7 +56,10 @@ describe('record validation', () => {
   it('rejects updatedAt before createdAt', () => {
     expect(
       SocialAccountSchema.safeParse(
-        makeAccount({ createdAt: '2026-10-02T00:00:00.000Z', updatedAt: '2026-10-01T00:00:00.000Z' }),
+        makeAccount({
+          createdAt: '2026-10-02T00:00:00.000Z',
+          updatedAt: '2026-10-01T00:00:00.000Z',
+        }),
       ).success,
     ).toBe(false)
   })
@@ -64,14 +69,15 @@ describe('record validation', () => {
       PostSchema.safeParse(makePost({ status: 'draft', scheduledAt: '2026-10-02T09:30:00.000Z' }))
         .success,
     ).toBe(false)
-    expect(PostSchema.safeParse(makePost({ status: 'draft', scheduledAt: null })).success).toBe(true)
+    expect(PostSchema.safeParse(makePost({ status: 'draft', scheduledAt: null })).success).toBe(
+      true,
+    )
   })
 
   it('rejects a published post without publishedAt', () => {
     expect(
-      PostSchema.safeParse(
-        makePost({ status: 'published', publishedAt: null, metrics: null }),
-      ).success,
+      PostSchema.safeParse(makePost({ status: 'published', publishedAt: null, metrics: null }))
+        .success,
     ).toBe(false)
   })
 
@@ -82,7 +88,9 @@ describe('record validation', () => {
   })
 
   it('rejects a non-integer week start', () => {
-    expect(AppSettingsSchema.safeParse(makeSettings({ weekStartsOn: 2 as never })).success).toBe(false)
+    expect(AppSettingsSchema.safeParse(makeSettings({ weekStartsOn: 2 as never })).success).toBe(
+      false,
+    )
     expect(AppSettingsSchema.safeParse(makeSettings({ weekStartsOn: 0 })).success).toBe(true)
   })
 
@@ -157,7 +165,13 @@ describe('composer draft', () => {
 
 describe('activity entries', () => {
   it('accepts a null postId and rejects an unknown type', () => {
-    const entry = { id: 'a1', postId: null, type: 'published', message: 'ok', at: '2026-10-01T02:00:00.000Z' }
+    const entry = {
+      id: 'a1',
+      postId: null,
+      type: 'published',
+      message: 'ok',
+      at: '2026-10-01T02:00:00.000Z',
+    }
     expect(ActivityEntrySchema.safeParse(entry).success).toBe(true)
     expect(ActivityEntrySchema.safeParse({ ...entry, type: 'exploded' }).success).toBe(false)
   })
@@ -176,7 +190,10 @@ describe('MediaAssetSchema data URL hardening', () => {
   }
 
   it.each(['jpeg', 'png', 'webp', 'gif'])('accepts a base64 %s payload', (format) => {
-    const result = MediaAssetSchema.safeParse({ ...base, dataUrl: `data:image/${format};base64,AAAA` })
+    const result = MediaAssetSchema.safeParse({
+      ...base,
+      dataUrl: `data:image/${format};base64,AAAA`,
+    })
     expect(result.success).toBe(true)
   })
 

@@ -215,7 +215,9 @@ export class BrowserSession {
     const socket = new WebSocket(target.webSocketDebuggerUrl)
     await new Promise((resolve, reject) => {
       socket.addEventListener('open', resolve, { once: true })
-      socket.addEventListener('error', () => reject(new Error('page socket failed')), { once: true })
+      socket.addEventListener('error', () => reject(new Error('page socket failed')), {
+        once: true,
+      })
     })
     const connection = new CdpConnection(socket)
     const page = new Page(connection, target.id, this)
@@ -451,7 +453,11 @@ class Page {
     await point('mouseMoved', box.sx, box.sy + 2)
     for (let step = 1; step <= steps; step += 1) {
       const ratio = step / steps
-      await point('mouseMoved', box.sx + (box.tx - box.sx) * ratio, box.sy + (box.ty - box.sy) * ratio)
+      await point(
+        'mouseMoved',
+        box.sx + (box.tx - box.sx) * ratio,
+        box.sy + (box.ty - box.sy) * ratio,
+      )
       await sleep(16)
     }
     await point('mouseReleased', box.tx, box.ty)

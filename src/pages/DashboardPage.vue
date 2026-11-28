@@ -44,12 +44,7 @@ function clearFilters(): void {
       aria-label="Summary"
       data-testid="dashboard-stats"
     >
-      <StatCard
-        label="Scheduled"
-        :value="counts.scheduled"
-        :icon="CalendarClock"
-        tone="brand"
-      />
+      <StatCard label="Scheduled" :value="counts.scheduled" :icon="CalendarClock" tone="brand" />
       <StatCard label="Published" :value="counts.publishedThisWeek" :icon="Inbox" tone="ok" />
       <StatCard label="Failed" :value="counts.failed" :icon="TriangleAlert" tone="danger" />
       <StatCard label="Drafts" :value="counts.drafts" :icon="FileText" />

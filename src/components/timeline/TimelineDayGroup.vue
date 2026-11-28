@@ -44,11 +44,7 @@ const longLabel = computed<string>(() =>
   >
     <div class="sticky top-0 z-20 -mx-1 bg-canvas/95 px-1 py-2 backdrop-blur">
       <div class="flex items-center gap-3">
-        <span
-          v-if="showRail"
-          class="relative flex w-4 shrink-0 justify-center"
-          aria-hidden="true"
-        >
+        <span v-if="showRail" class="relative flex w-4 shrink-0 justify-center" aria-hidden="true">
           <span class="absolute inset-y-0 w-px bg-line" />
           <span class="relative mt-1.5 size-2.5 rounded-full bg-brand-500 ring-4 ring-canvas" />
         </span>

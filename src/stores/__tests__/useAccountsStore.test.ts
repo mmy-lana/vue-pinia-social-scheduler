@@ -14,7 +14,9 @@ function freshPinia() {
   setActivePinia(createPinia())
 }
 
-function addAccount(overrides: { platform?: PlatformId; handle?: string; connected?: boolean } = {}) {
+function addAccount(
+  overrides: { platform?: PlatformId; handle?: string; connected?: boolean } = {},
+) {
   const accounts = useAccountsStore()
   const result = accounts.add({
     platform: overrides.platform ?? 'x',

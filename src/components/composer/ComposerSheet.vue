@@ -29,9 +29,7 @@ const form = useComposerForm()
 
 const open = computed(() => ui.composer.open)
 
-const title = computed<string>(() =>
-  form.editingPostId.value === null ? 'New post' : 'Edit post',
-)
+const title = computed<string>(() => (form.editingPostId.value === null ? 'New post' : 'Edit post'))
 
 watch(
   () => [ui.composer.open, ui.composer.editingPostId] as const,
@@ -83,25 +81,13 @@ function onOpenChange(value: boolean): void {
 </script>
 
 <template>
-  <BaseSheet
-    v-if="isMobile"
-    :open="open"
-    :title="title"
-    side="full"
-    @update:open="onOpenChange"
-  >
+  <BaseSheet v-if="isMobile" :open="open" :title="title" side="full" @update:open="onOpenChange">
     <div data-testid="composer-sheet">
       <ComposerForm :form="form" @cancel="requestClose" />
     </div>
   </BaseSheet>
 
-  <BaseModal
-    v-else
-    :open="open"
-    :title="title"
-    size="xl"
-    @update:open="onOpenChange"
-  >
+  <BaseModal v-else :open="open" :title="title" size="xl" @update:open="onOpenChange">
     <div data-testid="composer-sheet">
       <ComposerForm :form="form" @cancel="requestClose" />
     </div>

@@ -200,9 +200,7 @@ function onSubmit(): void {
         </BaseButton>
       </span>
       <span class="inline-flex" data-testid="connect-channel-submit">
-        <BaseButton type="submit" block :loading="props.submitting">
-          Connect channel
-        </BaseButton>
+        <BaseButton type="submit" block :loading="props.submitting"> Connect channel </BaseButton>
       </span>
     </div>
   </form>

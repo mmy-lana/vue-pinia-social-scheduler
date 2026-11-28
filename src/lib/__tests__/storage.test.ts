@@ -66,7 +66,9 @@ describe('storage envelopes', () => {
   it('falls back and backs up a future version', () => {
     window.localStorage.setItem(KEY, JSON.stringify({ v: 99, data: 'from the future' }))
     expect(readEnvelope(KEY, 1, 'fallback')).toBe('fallback')
-    expect(Object.keys(window.localStorage).filter((n) => n.startsWith(`${NS}backup:`))).toHaveLength(1)
+    expect(
+      Object.keys(window.localStorage).filter((n) => n.startsWith(`${NS}backup:`)),
+    ).toHaveLength(1)
   })
 
   it('falls back on unparsable JSON without throwing', () => {
@@ -101,11 +103,9 @@ describe('storage envelopes', () => {
   })
 
   it('reports quota errors distinctly from other write failures', () => {
-    const spy = vi
-      .spyOn(window.localStorage, 'setItem')
-      .mockImplementation(() => {
-        throw new DOMException('exceeded', 'QuotaExceededError')
-      })
+    const spy = vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
+      throw new DOMException('exceeded', 'QuotaExceededError')
+    })
     expect(writeEnvelope(KEY, 1, ['x'])).toEqual({ ok: false, error: 'quota' })
 
     spy.mockImplementation(() => {

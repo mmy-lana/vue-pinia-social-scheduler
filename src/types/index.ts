@@ -23,11 +23,7 @@ export type TimeFormat = '12h' | '24h'
 export type ScheduleMode = 'now' | 'schedule' | 'queue' | 'draft'
 
 export type FailureCode =
-  | 'ACCOUNT_DISCONNECTED'
-  | 'CONTENT_INVALID'
-  | 'RATE_LIMITED'
-  | 'MISSED'
-  | 'MEDIA_MISSING'
+  'ACCOUNT_DISCONNECTED' | 'CONTENT_INVALID' | 'RATE_LIMITED' | 'MISSED' | 'MEDIA_MISSING'
 
 export interface PlatformMeta {
   id: PlatformId

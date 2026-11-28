@@ -33,9 +33,7 @@ const settings = useSettingsStore()
 const { msUntil } = useNow(1_000)
 
 /** A draft has no instant to count down to, so it takes the empty route too. */
-const scheduledPost = computed(() =>
-  props.post && props.post.scheduledAt ? props.post : null,
-)
+const scheduledPost = computed(() => (props.post && props.post.scheduledAt ? props.post : null))
 
 const account = computed(() => {
   const post = scheduledPost.value
@@ -104,7 +102,10 @@ const countdownText = computed(() => {
 
         <div v-if="account" class="flex shrink-0 items-center gap-1.5">
           <PlatformIcon :platform="account.platform" size="sm" />
-          <span class="max-w-32 truncate text-xs font-semibold text-ink" data-testid="next-up-account">
+          <span
+            class="max-w-32 truncate text-xs font-semibold text-ink"
+            data-testid="next-up-account"
+          >
             {{ resolvedName }}
           </span>
         </div>
@@ -115,10 +116,15 @@ const countdownText = computed(() => {
           {{ timeText }}
         </time>
         <span v-if="account" aria-hidden="true">·</span>
-        <span v-if="account" data-testid="next-up-platform">{{ platformLabel(account.platform) }}</span>
+        <span v-if="account" data-testid="next-up-platform">{{
+          platformLabel(account.platform)
+        }}</span>
       </div>
 
-      <p class="clamp-2 text-xs leading-relaxed text-balance-pretty text-ink" data-testid="next-up-content">
+      <p
+        class="clamp-2 text-xs leading-relaxed text-balance-pretty text-ink"
+        data-testid="next-up-content"
+      >
         {{ scheduledPost.content }}
       </p>
     </template>

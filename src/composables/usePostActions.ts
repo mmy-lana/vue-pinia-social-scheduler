@@ -54,7 +54,8 @@ export function usePostActions(): PostActionController {
 
     const timer = setTimeout(() => {
       pendingCollectionTimers.delete(groupId)
-      const openGroupId = ui.postSnapshot?.posts[0]?.groupId ?? ui.postSnapshot?.posts[0]?.id ?? null
+      const openGroupId =
+        ui.postSnapshot?.posts[0]?.groupId ?? ui.postSnapshot?.posts[0]?.id ?? null
       if (openGroupId === groupId) {
         ui.clearPostSnapshot()
       }

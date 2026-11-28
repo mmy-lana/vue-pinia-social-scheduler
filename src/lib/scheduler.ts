@@ -66,7 +66,11 @@ export function isMissed(post: Post, now: Date): boolean {
   return now.getTime() - new Date(post.scheduledAt).getTime() > CATCH_UP_GRACE_MS
 }
 
-export function selectDuePosts(posts: readonly Post[], nowIso: ISODateString, limit: number): Post[] {
+export function selectDuePosts(
+  posts: readonly Post[],
+  nowIso: ISODateString,
+  limit: number,
+): Post[] {
   return posts
     .filter((post) => isDue(post, nowIso))
     .sort(byScheduledAt)

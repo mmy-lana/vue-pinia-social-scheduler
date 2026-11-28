@@ -19,5 +19,9 @@ export function createTestPinia(options: { persist?: boolean } = {}): Pinia {
 /** Installs a fake viewport width for the responsive composables. */
 export function setViewportWidth(width: number, height = 900): void {
   Object.defineProperty(window, 'innerWidth', { value: width, configurable: true, writable: true })
-  Object.defineProperty(window, 'innerHeight', { value: height, configurable: true, writable: true })
+  Object.defineProperty(window, 'innerHeight', {
+    value: height,
+    configurable: true,
+    writable: true,
+  })
 }

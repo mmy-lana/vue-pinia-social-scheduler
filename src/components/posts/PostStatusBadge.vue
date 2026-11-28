@@ -13,13 +13,7 @@
  * alone never says why something broke.
  */
 import { computed, defineComponent, h, type Component } from 'vue'
-import {
-  CalendarClock,
-  CircleCheck,
-  FileEdit,
-  LoaderCircle,
-  TriangleAlert,
-} from 'lucide-vue-next'
+import { CalendarClock, CircleCheck, FileEdit, LoaderCircle, TriangleAlert } from 'lucide-vue-next'
 import BaseBadge from '@/components/ui/BaseBadge.vue'
 import type { PostFailure, PostStatus } from '@/types'
 

@@ -40,9 +40,9 @@ async function openMenu(wrapper: ReturnType<typeof mountMenu>): Promise<void> {
 }
 
 function itemIds(wrapper: ReturnType<typeof mountMenu>): string[] {
-  return wrapper.findAll('[data-testid="base-menu-item"]').map((item) =>
-    String(item.attributes('data-item-id')),
-  )
+  return wrapper
+    .findAll('[data-testid="base-menu-item"]')
+    .map((item) => String(item.attributes('data-item-id')))
 }
 
 function itemLabels(wrapper: ReturnType<typeof mountMenu>): string[] {

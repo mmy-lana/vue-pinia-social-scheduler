@@ -27,6 +27,7 @@ import {
   zonedToUtcIso,
 } from '@/lib/datetime'
 import {
+  countPostLength,
   effectiveMediaCap,
   firstErrorField,
   hasErrors,
@@ -198,7 +199,9 @@ export function useComposerForm(options: ComposerFormOptions = {}): ComposerForm
 
   const limit = computed<StrictestLimit | null>(() => strictestLimit(platforms.value))
 
-  const used = computed(() => content.value.trim().length)
+  // Counted the way the binding channel counts: X uses twitter-text weighted
+  // length, other platforms raw units — same measure `validateComposer` enforces.
+  const used = computed(() => countPostLength(content.value.trim(), limit.value?.by))
 
   const remaining = computed(() => (limit.value === null ? 0 : limit.value.limit - used.value))
 

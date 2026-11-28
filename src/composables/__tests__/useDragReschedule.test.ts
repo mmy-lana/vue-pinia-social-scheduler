@@ -271,7 +271,12 @@ describe('drag source resolution', () => {
 
     controller.start(pressOn(inner, 10, 10), makePost({ id: 'p1', scheduledAt: MOVED_ISO }))
     controller.move(
-      new PointerEvent('pointermove', { pointerType: 'mouse', clientX: 40, clientY: 40, bubbles: true }),
+      new PointerEvent('pointermove', {
+        pointerType: 'mouse',
+        clientX: 40,
+        clientY: 40,
+        bubbles: true,
+      }),
     )
 
     expect(controller.dragging.value).toBe(true)
@@ -291,7 +296,12 @@ describe('drag source resolution', () => {
 
     controller.start(pressOn(svg, 10, 10), makePost({ id: 'p2', scheduledAt: MOVED_ISO }))
     controller.move(
-      new PointerEvent('pointermove', { pointerType: 'mouse', clientX: 40, clientY: 40, bubbles: true }),
+      new PointerEvent('pointermove', {
+        pointerType: 'mouse',
+        clientX: 40,
+        clientY: 40,
+        bubbles: true,
+      }),
     )
 
     expect(chip.style.touchAction).toBe('none')
