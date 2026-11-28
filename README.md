@@ -99,7 +99,7 @@ Every major social network (X, LinkedIn, Meta/Instagram/Facebook, Threads) requi
 - Framework: Vue 3 (Composition API, `<script setup lang="ts">`, `defineModel`, `useTemplateRef`)
 - State Management: Pinia setup stores with custom envelope persistence plugin
 - Styling: Tailwind CSS v4 (`@tailwindcss/vite`, CSS-first `@theme` configuration)
-- Routing: Vue Router 4 (lazy-loaded routes wrapped in `<Suspense>`)
+- Routing: Vue Router 5 (lazy-loaded routes wrapped in `<Suspense>`)
 - Date & Time: `date-fns` and `@date-fns/tz` (IANA timezone support)
 - Schema Validation: Zod
 - Icons: `lucide-vue-next`
