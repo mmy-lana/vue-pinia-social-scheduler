@@ -6,6 +6,8 @@ import {
   dayKeyOf,
   defaultScheduleParts,
   formatDayLabel,
+  formatDayLong,
+  formatDayWithWeekday,
   formatDuration,
   formatSlotTime,
   formatTime,
@@ -125,6 +127,16 @@ describe('formatting', () => {
     expect(formatDayLabel('2026-10-02', JAKARTA, NOW)).toBe('Tomorrow')
     expect(formatDayLabel('2026-09-30', JAKARTA, NOW)).toBe('Yesterday')
     expect(formatDayLabel('2026-10-09', JAKARTA, NOW)).toBe('Fri, Oct 9')
+  })
+
+  it('formats a day key in the requested zone, not the machine zone', () => {
+    // 2026-10-09 00:00 in Kiritimati (UTC+14) is 2026-10-08T10:00Z, which is
+    // still Oct 8 on most machines. The label must follow the key's zone, not
+    // whatever zone the process happens to run in.
+    const FAR_EAST = 'Pacific/Kiritimati'
+    expect(formatDayLabel('2026-10-09', FAR_EAST, NOW)).toBe('Fri, Oct 9')
+    expect(formatDayWithWeekday('2026-10-09', FAR_EAST)).toBe('Fri, Oct 9')
+    expect(formatDayLong('2026-10-09', FAR_EAST)).toBe('Fri, Oct 9, 2026')
   })
 
   it('describes relative time in the nearest sensible unit', () => {

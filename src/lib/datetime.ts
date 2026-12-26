@@ -300,7 +300,7 @@ export function formatSlotTime(time: string, is24h: boolean): string {
 /** `Fri, Oct 9` or the relative word when the day is today/tomorrow/yesterday. */
 export function formatDayLabel(key: string, tz: string, now: Date): string {
   const today = startOfDay(new TZDate(now, tz))
-  const day = new TZDate(dateFromKey(key, tz).getTime())
+  const day = new TZDate(dateFromKey(key, tz).getTime(), tz)
   if (isSameDay(day, today)) return 'Today'
   if (isSameDay(day, addDays(today, 1))) return 'Tomorrow'
   if (isSameDay(day, addDays(today, -1))) return 'Yesterday'
@@ -308,13 +308,13 @@ export function formatDayLabel(key: string, tz: string, now: Date): string {
 }
 
 export function formatDayLong(key: string, tz: string): string {
-  return format(new TZDate(dateFromKey(key, tz).getTime()), 'EEE, MMM d, yyyy')
+  return format(new TZDate(dateFromKey(key, tz).getTime(), tz), 'EEE, MMM d, yyyy')
 }
 
 /** `Fri, Oct 9` using the short weekday name — used by the week strip. */
 export function formatDayWithWeekday(key: string, tz: string): string {
   const weekday = weekdayOfKey(key)
-  return `${WEEKDAY_SHORT[weekday]}, ${format(new TZDate(dateFromKey(key, tz).getTime()), 'MMM d')}`
+  return `${WEEKDAY_SHORT[weekday]}, ${format(new TZDate(dateFromKey(key, tz).getTime(), tz), 'MMM d')}`
 }
 
 export function formatMonthTitle(key: string): string {
@@ -328,8 +328,8 @@ export function formatWeekTitle(keys: readonly string[], tz: string): string {
   if (keys.length === 0) return ''
   const first = keys[0] as string
   const last = keys[keys.length - 1] as string
-  const firstDate = new TZDate(dateFromKey(first, tz).getTime())
-  const lastDate = new TZDate(dateFromKey(last, tz).getTime())
+  const firstDate = new TZDate(dateFromKey(first, tz).getTime(), tz)
+  const lastDate = new TZDate(dateFromKey(last, tz).getTime(), tz)
   const sameMonth =
     firstDate.getFullYear() === lastDate.getFullYear() &&
     firstDate.getMonth() === lastDate.getMonth()
