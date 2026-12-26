@@ -1,0 +1,18 @@
+minimumReleaseAgeExclude:
+  - '@isaacs/nonrecursive-glob-match@1.1.13'
+  - minimatch@11.0.27
+# pnpm 11 keeps workspace settings here (not in .npmrc).
+# - overrides: transitive dev-tooling packages. Each pin is the patched release
+#   of the same major the dependent already declares, so the API surface the
+#   dependent compiles against does not change. Verified by vue-tsc, eslint,
+#   the vitest suite and vite build after the install.
+overrides:
+  cross-spawn: 7.1.1
+  glob: 14.0.6
+  minimatch: 11.0.27
+  postcss-selector-parser: 7.1.8
+  semver: 7.8.6
+  ws: 8.23.4
+# No storeDir here on purpose: a committed absolute store path is
+# machine-specific and breaks CI.
+verifyDepsBeforeRun: false
