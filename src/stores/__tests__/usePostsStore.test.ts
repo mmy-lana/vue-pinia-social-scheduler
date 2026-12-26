@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
+import { TZDate } from '@date-fns/tz'
 import { useAccountsStore } from '@/stores/useAccountsStore'
 import { useSlotsStore } from '@/stores/useSlotsStore'
 import { useMediaStore } from '@/stores/useMediaStore'
@@ -187,11 +188,23 @@ describe('usePostsStore — create', () => {
     slots.seedDefault(account.id)
     const posts = usePostsStore()
 
+    // The planner works in the app's timezone (freshPinia sets Asia/Jakarta), so
+    // the blocking instants must be built there too — not in the machine's
+    // local zone, which is UTC on CI and would leave the 09:00/17:00 slots free.
+    const tz = 'Asia/Jakarta'
     for (let day = 0; day <= HORIZON_DAYS; day += 1) {
-      const when = new Date(Date.now() + day * 86_400_000)
+      const base = new TZDate(Date.now() + day * 86_400_000, tz)
       for (const hour of ['09:00', '17:00']) {
         const [h, m] = hour.split(':').map(Number)
-        when.setHours(h ?? 0, m ?? 0, 0, 0)
+        const when = new TZDate(
+          base.getFullYear(),
+          base.getMonth(),
+          base.getDate(),
+          h ?? 0,
+          m ?? 0,
+          0,
+          tz,
+        )
         posts.posts.push({
           id: `busy-${day}-${hour}`,
           groupId: `g-${day}-${hour}`,
@@ -199,7 +212,7 @@ describe('usePostsStore — create', () => {
           content: 'busy',
           mediaIds: [],
           status: 'scheduled',
-          scheduledAt: when.toISOString(),
+          scheduledAt: new Date(when.getTime()).toISOString(),
           publishedAt: null,
           source: 'manual',
           attempts: 0,
