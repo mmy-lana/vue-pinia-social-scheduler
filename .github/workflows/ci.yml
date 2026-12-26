@@ -18,5 +18,8 @@ jobs:
           cache: pnpm
       # Supply-chain guard: never resolve outside the committed lockfile.
       - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run test
       - run: pnpm run format:check
+      # `build` runs `pnpm run typecheck && vite build`.
       - run: pnpm run build
