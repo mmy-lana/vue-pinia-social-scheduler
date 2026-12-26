@@ -67,13 +67,28 @@ function addMediaAssets(count: number): MediaAsset[] {
   return assets
 }
 
+/**
+ * Where a fixture draft is scheduled.
+ *
+ * Computed relative to today rather than a literal date: a draft restored with
+ * a date that has since passed fails submit-time validation ("cannot schedule
+ * in the past"), so a hard-coded "2026-12-01" made `creates a group …` start
+ * failing the day the calendar walked past it.
+ *
+ * `futureDay()` is declared below; this is a hoisted function declaration, so
+ * it is callable from here.
+ */
+function draftDate(): string {
+  return futureDay().key
+}
+
 function writeDraft(draft: Partial<ComposerDraft> = {}): void {
   writeEnvelope(DRAFT_KEY, 1, {
     content: '',
     accountIds: [],
     mediaIds: [],
     mode: 'schedule',
-    date: '2026-12-01',
+    date: draftDate(),
     time: '08:00',
     editingPostId: null,
     savedAt: new Date().toISOString(),
@@ -110,7 +125,8 @@ describe('useComposerForm — opening', () => {
 
   it('restores a persisted draft younger than a week and flags the restore', () => {
     const account = addAccount('x', 'lana')
-    writeDraft({ content: 'half written', accountIds: [account.id], mode: 'queue' })
+    const day = futureDay().key
+    writeDraft({ content: 'half written', accountIds: [account.id], mode: 'queue', date: day })
 
     const form = useComposerForm()
     form.open()
@@ -119,7 +135,7 @@ describe('useComposerForm — opening', () => {
     expect(form.content.value).toBe('half written')
     expect(form.mode.value).toBe('queue')
     expect(form.accountIds.value).toEqual([account.id])
-    expect(form.date.value).toBe('2026-12-01')
+    expect(form.date.value).toBe(day)
     // Restoring is not an edit: the form starts clean.
     expect(form.isDirty.value).toBe(false)
   })

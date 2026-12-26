@@ -128,12 +128,18 @@ function removeAt(index: number): void {
 
 <template>
   <div data-testid="media-uploader" data-composer-field="media" class="w-full">
+    <!-- The file input is only a programmatic target for the visible "Add photos"
+         button. It stays out of the tab order and the accessibility tree so
+         keyboard and screen-reader users get one named control instead of a
+         second, invisible, unnamed one. -->
     <input
       ref="inputRef"
       type="file"
       multiple
       :accept="accept"
       class="sr-only"
+      tabindex="-1"
+      aria-hidden="true"
       data-testid="media-uploader-input"
       @change="onChange"
     />

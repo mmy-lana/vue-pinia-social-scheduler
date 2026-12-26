@@ -40,7 +40,13 @@ const METRICS: readonly MetricDefinition[] = [
 
 const props = withDefaults(
   defineProps<{
-    metrics: PostMetrics
+    /**
+     * Nullable on purpose: the comment above explains why a missing payload
+     * must render nothing, and the parent already guards its own `v-if`. The
+     * type now says so too, which is what stops Vue emitting an
+     * "Invalid prop: Expected Object, got Null" warning on that path.
+     */
+    metrics: PostMetrics | null
     /** Tighter type for dense rows (card footers, preview sheets). */
     compact?: boolean
   }>(),

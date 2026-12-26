@@ -30,7 +30,7 @@ const moreIsActive = computed<boolean>(
 function itemClasses(name: string): string {
   return cx(
     'tap-target flex flex-1 flex-col items-center justify-center gap-0.5 rounded-control px-1 py-1.5',
-    'text-[11px] font-medium motion-safe:transition-colors motion-safe:duration-150',
+    'text-xs font-medium motion-safe:transition-colors motion-safe:duration-150',
     activeName.value === name ? 'text-brand-600 dark:text-brand-300' : 'text-ink-muted',
   )
 }
